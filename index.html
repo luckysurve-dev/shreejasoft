@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shreeja Software Solutions | Web, Mobile & Custom Software Development</title>
+  <meta name="description" content="Shreeja Software Solutions delivers high-quality web development, mobile apps, custom software, UI/UX design, and cloud solutions to clients worldwide.">
+  <meta name="keywords" content="software development, web development, mobile apps, custom software, UI/UX design, India, IT services">
+  <meta name="author" content="Shreeja Software Solutions">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ff7a00">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shreeja Software Solutions | Web, Mobile & Custom Software Development">
+  <meta property="og:description" content="We design and develop high-quality web applications, mobile apps, and custom software solutions that drive business growth.">
+  <meta property="og:image" content="./assets/images/logonew.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shreeja Software Solutions">
+  <meta name="twitter:description" content="High-quality web development, mobile apps, and custom software solutions.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/images/logonew.png">
+  <link rel="apple-touch-icon" href="./assets/images/logonew.png">
+
+  <!-- Preconnect for faster font loading -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- CSS -->
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/css/all.min.css" rel="stylesheet">
+  <link href="./assets/css/aos.css" rel="stylesheet">
+  <link href="./assets/css/css2" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #ff7a00;
+      --primary-dark: #e56700;
+      --dark-bg: #0b1f3a;
+      --darker-bg: #081a38;
+      --card-bg: #132c5b;
+      --card-bg-light: #1a3a6e;
+      --white: #ffffff;
+      --light-gray: #b0bec5;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--dark-bg);
+      color: var(--white);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 80px 0; }
+    .section-subtitle {
+      color: var(--light-gray);
+      max-width: 650px;
+      margin: 0 auto 40px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      background: var(--darker-bg);
+      padding: 14px 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border-bottom: 1px solid transparent;
+    }
+    .navbar.scrolled {
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+      padding: 8px 0;
+      background: rgba(8,26,56,0.98);
+      border-bottom: 1px solid rgba(255,122,0,0.1);
+      backdrop-filter: blur(12px);
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .navbar-logo {
+      height: 60px;
+      width: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(255,122,0,0.25));
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .navbar.scrolled .navbar-logo {
+      height: 60px;
+      width: 80px;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-text .brand-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--white);
+    }
+    .brand-text .brand-name span {
+      color: var(--primary);
+    }
+    .brand-text .brand-sub {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: var(--light-gray);
+      text-transform: uppercase;
+    }
+    .brand-text .brand-tagline {
+      font-size: 0.65rem;
+      color: var(--primary);
+      margin-top: 2px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin-left: 8px;
+      transition: color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      padding: 8px 14px !important;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    .nav-link:hover { color: var(--primary) !important; }
+    .nav-link:hover::after { width: 80%; }
+
+    /* ── BUTTONS ── */
+    .btn-orange {
+      background: var(--primary);
+      color: var(--white);
+      border: 2px solid var(--primary);
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-orange::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    .btn-orange:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .btn-orange:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255,122,0,0.4);
+    }
+    .btn-outline-orange {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-outline-orange:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255,122,0,0.4);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: url('./assets/images/hero/hero-bg.jpg') center/cover no-repeat;
+      padding: 140px 0 120px;
+      text-align: center;
+      position: relative;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(8,26,56,0.92) 0%, rgba(11,31,58,0.85) 100%);
+    }
+    .hero .container { position: relative; z-index: 2; }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--primary); }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--light-gray);
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.8;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,122,0,0.15);
+      color: var(--primary);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,122,0,0.3);
+    }
+
+    /* ── STATS ── */
+    .stats-section {
+      background: var(--darker-bg);
+      padding: 50px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .stat-item { text-align: center; padding: 20px; }
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.95rem;
+      color: var(--light-gray);
+      margin-top: 8px;
+    }
+
+    /* ── ABOUT ── */
+    .about-content { text-align: left; }
+    .about-content h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .about-content p {
+      color: var(--light-gray);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+    .about-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    .about-list li {
+      padding: 8px 0;
+      color: var(--light-gray);
+      font-size: 1rem;
+    }
+    .about-list li i {
+      color: var(--primary);
+      margin-right: 10px;
+      width: 20px;
+    }
+    .about-image-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .about-image-wrapper img {
+      border-radius: 16px;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .about-experience-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .about-experience-badge .number {
+      font-size: 2rem;
+      font-weight: 800;
+      display: block;
+    }
+    .about-experience-badge .text {
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* ── SERVICES ── */
+    .service-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: center;
+      height: 100%;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+      transform: scaleX(0);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: left;
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255,122,0,0.25);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,122,0,0.1);
+    }
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(255,122,0,0.1);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .service-icon i {
+      font-size: 28px;
+      color: var(--primary);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .service-card:hover .service-icon {
+      background: var(--primary);
+      transform: rotateY(180deg);
+      border-radius: 50%;
+    }
+    .service-card:hover .service-icon i { color: var(--white); transform: rotateY(-180deg); }
+    .service-card h5 {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+    .service-card p {
+      color: var(--light-gray);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ── WHY CHOOSE US ── */
+    #why-us { background: var(--darker-bg); }
+    .why-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+      height: 100%;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .why-card:hover {
+      border-color: rgba(255,122,0,0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    }
+    .why-card .icon-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255,122,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .why-card .icon-circle i {
+      font-size: 24px;
+      color: var(--primary);
+    }
+    .why-card h5 {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    .why-card p {
+      color: var(--light-gray);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ── TECHNOLOGIES ── */
+    #technologies { background: var(--darker-bg); }
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+    .tech-badge {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--light-gray);
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tech-badge i { color: var(--primary); font-size: 1.1rem; }
+    .tech-badge:hover {
+      border-color: var(--primary);
+      color: var(--white);
+      transform: translateY(-3px);
+      background: rgba(255,122,0,0.08);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    /* ── PROCESS ── */
+    .process-step {
+      text-align: center;
+      padding: 24px 16px;
+      position: relative;
+    }
+    .process-number {
+      width: 56px;
+      height: 56px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin: 0 auto 16px;
+      color: var(--white);
+    }
+    .process-step h5 {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .process-step p {
+      color: var(--light-gray);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ── PORTFOLIO ── */
+    .portfolio-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .portfolio-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.35);
+      border-color: rgba(255,122,0,0.2);
+    }
+    .portfolio-img-wrap { overflow: hidden; }
+    .portfolio-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .portfolio-card:hover img { transform: scale(1.08); }
+    .portfolio-card .card-body {
+      padding: 24px;
+    }
+    .portfolio-card h5 {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    .portfolio-card p {
+      color: var(--light-gray);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .portfolio-tag {
+      display: inline-block;
+      background: rgba(255,122,0,0.12);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+    .portfolio-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 14px;
+      transition: all 0.3s ease;
+    }
+    .portfolio-link:hover {
+      color: var(--primary-dark);
+      gap: 10px;
+    }
+    .portfolio-link i {
+      font-size: 0.8rem;
+      transition: transform 0.3s ease;
+    }
+    .portfolio-link:hover i {
+      transform: translateX(3px);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      background: var(--darker-bg);
+      overflow: hidden;
+    }
+    .testimonial-slider-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .testimonial-slide {
+      width: 50%;
+      flex-shrink: 0;
+      padding: 0 12px;
+      box-sizing: border-box;
+    }
+    .testimonial-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px;
+      height: 100%;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(255,122,0,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .testimonial-card .quote-icon {
+      color: var(--primary);
+      font-size: 1.6rem;
+      opacity: 0.15;
+      position: absolute;
+      top: 20px;
+      right: 22px;
+    }
+    .testimonial-card .review-text {
+      color: var(--light-gray);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 18px;
+      flex-grow: 1;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
+    }
+    .testimonial-card .project-label {
+      display: inline-block;
+      background: rgba(255,122,0,0.1);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-style: normal;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+    .testimonial-author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      color: var(--white);
+      overflow: hidden;
+    }
+    .testimonial-author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .testimonial-author-info {
+      flex: 1;
+      text-align: left;
+    }
+    .testimonial-author h6 {
+      font-weight: 700;
+      margin: 0;
+      font-size: 0.88rem;
+    }
+    .testimonial-author small {
+      color: var(--light-gray);
+      font-size: 0.75rem;
+    }
+    .testimonial-author .client-location {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      color: var(--light-gray);
+      margin-top: 2px;
+    }
+    .testimonial-author .client-location i {
+      font-size: 0.62rem;
+      color: var(--primary);
+    }
+    .testimonial-stars {
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .testimonial-stars .rating-text {
+      font-size: 0.72rem;
+      color: var(--light-gray);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+    .upwork-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(20,168,0,0.1);
+      color: #6fda44;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+    /* Slider Controls */
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .slider-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,122,0,0.3);
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slider-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+      transform: scale(1.1);
+    }
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      padding: 0;
+    }
+    .slider-dot.active {
+      background: var(--primary);
+      width: 28px;
+      border-radius: 5px;
+    }
+    @media (max-width: 767px) {
+      .testimonial-slide { width: 100%; }
+    }
+
+    /* ── TEAM ── */
+    .team-card {
+      text-align: center;
+      padding: 20px;
+    }
+    .team-card img {
+      border-radius: 50%;
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      transition: all 0.3s;
+    }
+    .team-card:hover img {
+      transform: scale(1.08);
+      box-shadow: 0 10px 30px rgba(255,122,0,0.35);
+      border-color: var(--primary-dark);
+    }
+    .team-card h5 {
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      font-size: 1.1rem;
+    }
+    .team-card .role {
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 60px 0;
+      text-align: center;
+    }
+    .cta-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .cta-section p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+      margin-bottom: 24px;
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--primary);
+      padding: 12px 36px;
+      border-radius: 50px;
+      font-weight: 700;
+      border: none;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-white:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      color: var(--primary-dark);
+      background: var(--white);
+    }
+    .btn-white:focus,
+    .btn-white:active {
+      color: var(--primary);
+      background: var(--white);
+      outline: none;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: linear-gradient(180deg, var(--dark-bg) 0%, #0e2548 100%);
+    }
+    .contact-info-card {
+      background: linear-gradient(135deg, var(--card-bg-light) 0%, var(--card-bg) 100%);
+      border-radius: 16px;
+      padding: 32px;
+      height: 100%;
+      border: 1px solid rgba(255,122,0,0.12);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .contact-info-card:hover {
+      border-color: rgba(255,122,0,0.25);
+      box-shadow: 0 8px 32px rgba(255,122,0,0.08);
+    }
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 12px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+    .contact-info-item:hover {
+      background: rgba(255,122,0,0.06);
+    }
+    .contact-info-item:last-child { margin-bottom: 0; }
+    .contact-info-item .icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(255,122,0,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .contact-info-item:hover .icon {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+    .contact-info-item .icon i { color: var(--primary); font-size: 1.1rem; transition: color 0.3s; }
+    .contact-info-item:hover .icon i { color: var(--white); }
+    .contact-info-item h6 {
+      font-weight: 700;
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    .contact-info-item p {
+      color: var(--light-gray);
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .contact-info-item a {
+      color: var(--light-gray);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-info-item a:hover { color: var(--primary); }
+    .contact-form-card {
+      background: linear-gradient(135deg, var(--card-bg-light) 0%, var(--card-bg) 100%);
+      border-radius: 16px;
+      padding: 36px;
+      height: 100%;
+      border: 1px solid rgba(255,122,0,0.12);
+    }
+    .contact-form-card .form-control {
+      background: rgba(11,31,58,0.6);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--white);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .contact-form-card .form-control::placeholder {
+      color: rgba(255,255,255,0.45);
+    }
+    .contact-form-card .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255,122,0,0.15);
+      background: rgba(11,31,58,0.8);
+      color: var(--white);
+    }
+    .social-links { margin-top: 20px; }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,122,0,0.1);
+      color: var(--white);
+      margin-right: 10px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 1rem;
+      border: 1px solid rgba(255,122,0,0.15);
+    }
+    .social-links a:hover {
+      background: var(--primary);
+      transform: translateY(-4px) scale(1.1);
+      box-shadow: 0 6px 20px rgba(255,122,0,0.35);
+      border-color: var(--primary);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #050e1d;
+      padding: 50px 0 0;
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .footer-logo {
+      height: 80px;
+      width: 100px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(255,122,0,0.25));
+    }
+    .footer-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .footer-brand-text .fb-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--white);
+    }
+    .footer-brand-text .fb-name span {
+      color: var(--primary);
+    }
+    .footer-brand-text .fb-sub {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--light-gray);
+      text-transform: uppercase;
+    }
+    .footer-brand-text .fb-tagline {
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-style: normal;
+      margin-top: 4px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .footer-desc {
+      color: var(--light-gray);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .footer-heading {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .footer-links a:hover {
+      color: var(--primary);
+      padding-left: 6px;
+    }
+    .footer-links a i {
+      color: var(--primary);
+      margin-right: 8px;
+      font-size: 0.75rem;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 20px 0;
+      margin-top: 40px;
+      text-align: center;
+      color: var(--light-gray);
+      font-size: 0.85rem;
+    }
+    .footer-legal-links {
+      margin-bottom: 8px;
+    }
+    .footer-legal-links a {
+      color: var(--light-gray);
+      text-decoration: none;
+      font-size: 0.82rem;
+      margin: 0 10px;
+      transition: color 0.3s;
+    }
+    .footer-legal-links a:hover {
+      color: var(--primary);
+    }
+    .footer-location {
+      color: var(--light-gray);
+      font-size: 0.9rem;
+    }
+    .footer-location i {
+      color: var(--primary);
+      margin-right: 8px;
+      font-size: 0.75rem;
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 58px;
+      height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 28px;
+      z-index: 9999;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow: 0 8px 28px rgba(37,211,102,0.5);
+      color: #fff;
+    }
+    @keyframes whatsapp-pulse {
+      0%, 100% { box-shadow: 0 4px 16px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 24px rgba(37,211,102,0.6); }
+    }
+    .whatsapp-float { animation: whatsapp-pulse 2s ease-in-out infinite; }
+
+    /* ── BACK TO TOP ── */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+      z-index: 9999;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(255,122,0,0.3);
+    }
+    .back-to-top.show { display: flex; }
+    .back-to-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(255,122,0,0.4);
+    }
+
+    /* ── LOADING ── */
+    .preloader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--dark-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      z-index: 99999;
+      transition: opacity 0.5s;
+    }
+    .preloader-logo {
+      height: 90px;
+      width: 90px;
+      object-fit: contain;
+      animation: pulse-logo 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px rgba(255,122,0,0.3));
+    }
+    .preloader-brand {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-top: -8px;
+    }
+    .preloader-brand span {
+      color: var(--primary);
+    }
+    @keyframes pulse-logo {
+      0%, 100% { opacity: 0.6; transform: scale(0.95) rotate(0deg); }
+      25% { opacity: 0.8; transform: scale(1.02) rotate(2deg); }
+      50% { opacity: 1; transform: scale(1.08) rotate(0deg); }
+      75% { opacity: 0.8; transform: scale(1.02) rotate(-2deg); }
+    }
+    .preloader.fade-out {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(255,122,0,0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 991px) {
+      .hero h1 { font-size: 2.4rem; }
+      .section-title { font-size: 1.8rem; }
+      .stat-number { font-size: 2.2rem; }
+    }
+    @media (max-width: 767px) {
+      .hero { padding: 100px 0 80px; min-height: auto; }
+      .hero h1 { font-size: 2rem; }
+      section { padding: 60px 0; }
+      .section-title { font-size: 1.6rem; }
+      .brand-text .brand-name { font-size: 1.05rem; }
+      .brand-text .brand-sub { font-size: 0.5rem; letter-spacing: 2.5px; }
+      .brand-text .brand-tagline { font-size: 0.55rem; }
+      .navbar-logo { height: 44px; width: 56px; }
+      .footer-logo { height: 60px; width: 76px; }
+    }
+    @media (max-width: 380px) {
+      .brand-text { display: none; }
+      .navbar-logo { height: 48px; width: 60px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <img src="./assets/images/logonew.png" alt="Loading..." class="preloader-logo">
+  <div class="preloader-brand">SHREEJA <span>SOFTWARE</span></div>
+  <div class="spinner"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand" href="#home">
+      <img src="./assets/images/logonew.png" alt="Shreeja Software Solutions" class="navbar-logo">
+      <div class="brand-text">
+        <span class="brand-name">SHREEJA <span>SOFTWARE</span></span>
+        <span class="brand-sub">Solutions</span>
+        <span class="brand-tagline">Your Vision, Our Technology</span>
+      </div>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="container" data-aos="fade-up">
+    <div class="hero-badge">Trusted by Clients Worldwide</div>
+    <h1>Transforming Ideas Into<br><span>Powerful Software</span></h1>
+    <p>We design and develop high-quality web applications, mobile apps, and custom software solutions that drive business growth and deliver real results.</p>
+    <a href="#services" class="btn btn-orange me-2">Explore Services</a>
+    <a href="#contact" class="btn btn-outline-orange">Get Free Quote</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="container">
+    <div class="row">
+      <div class="col-6 col-md-3" data-aos="fade-up">
+        <div class="stat-item">
+          <div class="stat-number" data-count="20">0+</div>
+          <div class="stat-label">Projects Delivered</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="stat-item">
+          <div class="stat-number" data-count="8">0+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="stat-item">
+          <div class="stat-number" data-count="7">0+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="stat-item">
+          <div class="stat-number" data-count="4">0+</div>
+          <div class="stat-label">Countries Served</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="about-image-wrapper">
+          <img src="./assets/images/about/team.jpg" alt="Shreeja Software Solutions Team" class="img-fluid" loading="lazy">
+          <div class="about-experience-badge">
+            <span class="number">7+</span>
+            <span class="text">Years of<br>Excellence</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6" data-aos="fade-left">
+        <div class="about-content">
+          <h3>Who We Are</h3>
+          <p>Shreeja Software Solutions is a full-service IT company based in India, dedicated to delivering world-class software solutions to businesses across the globe. We combine technical expertise with creative thinking to build products that make a difference.</p>
+          <p>From startups to established enterprises, we partner with organizations to turn their vision into reality through reliable, scalable, and innovative technology solutions.</p>
+
+          <ul class="about-list">
+            <li><i class="fas fa-check-circle"></i> End-to-end project development and support</li>
+            <li><i class="fas fa-check-circle"></i> Agile methodology for faster delivery</li>
+            <li><i class="fas fa-check-circle"></i> Transparent communication and reporting</li>
+            <li><i class="fas fa-check-circle"></i> Dedicated team for every project</li>
+            <li><i class="fas fa-check-circle"></i> Post-launch maintenance and updates</li>
+            <li><i class="fas fa-check-circle"></i> Competitive pricing with no hidden costs</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-orange">Let's Talk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container text-center">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-subtitle">We offer a comprehensive range of IT services tailored to meet your business needs and drive digital transformation.</p>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <h5>Web Development</h5>
+          <p>Custom websites and web applications built with modern frameworks like React, Angular, Vue.js, Laravel, and Node.js. Responsive, fast, and SEO-optimized.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h5>Mobile App Development</h5>
+          <p>Native and cross-platform mobile applications for Android and iOS using React Native, Flutter, and native technologies. Smooth UX and high performance.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-cogs"></i></div>
+          <h5>Custom Software</h5>
+          <p>Tailored software solutions to automate workflows, manage operations, and solve complex business challenges. Built to scale with your growth.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+          <h5>UI/UX Design</h5>
+          <p>User-centered design that creates intuitive, beautiful interfaces. From wireframes to high-fidelity prototypes, we design experiences that users love.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-cloud"></i></div>
+          <h5>Cloud Solutions</h5>
+          <p>Cloud architecture, deployment, and management on AWS, Azure, and Google Cloud. Scalable infrastructure that grows with your business needs.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-plug"></i></div>
+          <h5>API Development & Integration</h5>
+          <p>RESTful and GraphQL API development. Seamless integration with third-party services, payment gateways, CRMs, and enterprise systems.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
+          <h5>E-Commerce Solutions</h5>
+          <p>Complete e-commerce platforms with custom storefronts, payment integration, inventory management, and analytics. Shopify, WooCommerce, and custom builds.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-database"></i></div>
+          <h5>Database & Backend</h5>
+          <p>Robust backend architecture with optimized database design. MySQL, PostgreSQL, MongoDB, Firebase - built for performance and reliability.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-headset"></i></div>
+          <h5>Maintenance & Support</h5>
+          <p>Ongoing technical support, bug fixes, performance optimization, and feature enhancements. We keep your applications running smoothly 24/7.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why-us">
+  <div class="container text-center">
+    <h2 class="section-title">Why Choose Us</h2>
+    <p class="section-subtitle">We're not just developers - we're your technology partners committed to your success.</p>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3" data-aos="fade-up">
+        <div class="why-card">
+          <div class="icon-circle"><i class="fas fa-medal"></i></div>
+          <h5>Quality First</h5>
+          <p>Every line of code is reviewed, tested, and optimized. We deliver production-ready solutions that stand the test of time.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="why-card">
+          <div class="icon-circle"><i class="fas fa-clock"></i></div>
+          <h5>On-Time Delivery</h5>
+          <p>We respect deadlines. Our agile process ensures milestones are met and projects are delivered when promised.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="why-card">
+          <div class="icon-circle"><i class="fas fa-comments"></i></div>
+          <h5>Clear Communication</h5>
+          <p>Regular updates, transparent reporting, and responsive communication throughout every project phase.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="why-card">
+          <div class="icon-circle"><i class="fas fa-dollar-sign"></i></div>
+          <h5>Competitive Pricing</h5>
+          <p>Top-quality work at fair prices. No hidden costs, no surprises - just honest, value-driven pricing.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR PROCESS -->
+<section id="process">
+  <div class="container text-center">
+    <h2 class="section-title">How We Work</h2>
+    <p class="section-subtitle">Our proven development process ensures quality delivery from concept to launch.</p>
+
+    <div class="row">
+      <div class="col-6 col-lg-3" data-aos="fade-up">
+        <div class="process-step">
+          <div class="process-number">1</div>
+          <h5>Discovery</h5>
+          <p>We understand your requirements, goals, and challenges through detailed discussions.</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="process-step">
+          <div class="process-number">2</div>
+          <h5>Design</h5>
+          <p>Our designers create wireframes and prototypes that bring your vision to life.</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="process-step">
+          <div class="process-number">3</div>
+          <h5>Develop</h5>
+          <p>Our engineers build your solution using best practices and modern technologies.</p>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="process-step">
+          <div class="process-number">4</div>
+          <h5>Deliver</h5>
+          <p>Thorough testing, deployment, and ongoing support to ensure lasting success.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section id="technologies">
+  <div class="container text-center">
+    <h2 class="section-title">Technologies We Use</h2>
+    <p class="section-subtitle">We work with the latest and most reliable technologies to build robust solutions.</p>
+
+    <div class="tech-grid" data-aos="fade-up">
+      <div class="tech-badge"><i class="fab fa-react"></i> React</div>
+      <div class="tech-badge"><i class="fab fa-angular"></i> Angular</div>
+      <div class="tech-badge"><i class="fab fa-vuejs"></i> Vue.js</div>
+      <div class="tech-badge"><i class="fab fa-node-js"></i> Node.js</div>
+      <div class="tech-badge"><i class="fab fa-laravel"></i> Laravel</div>
+      <div class="tech-badge"><i class="fab fa-php"></i> PHP</div>
+      <div class="tech-badge"><i class="fab fa-python"></i> Python</div>
+      <div class="tech-badge"><i class="fab fa-java"></i> Java</div>
+      <div class="tech-badge"><i class="fab fa-js"></i> JavaScript</div>
+      <div class="tech-badge"><i class="fas fa-database"></i> MySQL</div>
+      <div class="tech-badge"><i class="fas fa-database"></i> MongoDB</div>
+      <div class="tech-badge"><i class="fas fa-database"></i> PostgreSQL</div>
+      <div class="tech-badge"><i class="fab fa-aws"></i> AWS</div>
+      <div class="tech-badge"><i class="fab fa-docker"></i> Docker</div>
+      <div class="tech-badge"><i class="fab fa-android"></i> Android</div>
+      <div class="tech-badge"><i class="fab fa-apple"></i> iOS</div>
+      <div class="tech-badge"><i class="fas fa-fire"></i> Firebase</div>
+      <div class="tech-badge"><i class="fab fa-wordpress"></i> WordPress</div>
+      <div class="tech-badge"><i class="fab fa-shopify"></i> Shopify</div>
+      <div class="tech-badge"><i class="fab fa-figma"></i> Figma</div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container text-center">
+    <h2 class="section-title">Recent Projects</h2>
+    <p class="section-subtitle">Real projects we've designed and developed for our long-term client in Saudi Arabia, a partnership spanning over 7 years and counting.</p>
+
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-6" data-aos="fade-up">
+        <div class="portfolio-card">
+          <div class="portfolio-img-wrap">
+            <img src="./assets/images/portfolio/dropshipsa.com.png" alt="DropshipSA - Dropshipping Platform" loading="lazy">
+          </div>
+          <div class="card-body text-start">
+            <h5>DropshipSA</h5>
+            <p>A complete dropshipping platform connecting Saudi stores with AliExpress. Features product import, order management, profit calculator, and a dedicated Chrome Extension for seamless product sourcing.</p>
+            <span class="portfolio-tag">PHP</span>
+            <span class="portfolio-tag">Custom MVC</span>
+            <span class="portfolio-tag">JavaScript</span>
+            <span class="portfolio-tag">Bootstrap 5</span>
+            <br>
+            <a href="https://dropshipsa.com/" target="_blank" rel="noopener" class="portfolio-link">Visit Site <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="50">
+        <div class="portfolio-card">
+          <div class="portfolio-img-wrap">
+            <img src="./assets/images/portfolio/chromeextensions.jpg" alt="DropshipSA Chrome Extension" loading="lazy">
+          </div>
+          <div class="card-body text-start">
+            <h5>DropshipSA Chrome Extension</h5>
+            <p>A browser extension built for the DropshipSA platform, enabling users to import products directly from AliExpress to their store with one click, track prices, and manage listings effortlessly.</p>
+            <span class="portfolio-tag">JavaScript</span>
+            <span class="portfolio-tag">Chrome API</span>
+            <span class="portfolio-tag">REST API</span>
+            <br>
+            <a href="https://chromewebstore.google.com/detail/dropship-%D8%AF%D8%B1%D9%88%D8%A8%D8%B4%D9%8A%D8%A8/choeplekfpknnlolmcmgpbblkilnengn" target="_blank" rel="noopener" class="portfolio-link">View on Chrome Store <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="50">
+        <div class="portfolio-card">
+          <div class="portfolio-img-wrap">
+            <img src="./assets/images/portfolio/fomoo.net.png" alt="Fomoo - Social Proof Notifications" loading="lazy">
+          </div>
+          <div class="card-body text-start">
+            <h5>Fomoo</h5>
+            <p>A social proof and notification SaaS platform for e-commerce stores. Over 39 million notifications displayed, featuring real-time popups, analytics dashboard, and seamless Salla integration.</p>
+            <span class="portfolio-tag">PHP</span>
+            <span class="portfolio-tag">Custom MVC</span>
+            <span class="portfolio-tag">JavaScript</span>
+            <span class="portfolio-tag">CSS</span>
+            <br>
+            <a href="http://fomoo.net/" target="_blank" rel="noopener" class="portfolio-link">Visit Site <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="50">
+        <div class="portfolio-card">
+          <div class="portfolio-img-wrap">
+            <img src="./assets/images/portfolio/laqta.ai.png" alt="Laqta.ai - AI Product Photography" loading="lazy">
+          </div>
+          <div class="card-body text-start">
+            <h5>Laqta.ai</h5>
+            <p>An AI-powered product photography platform that generates professional product images and ready-to-publish ads for e-commerce stores. Features smart editing, pricing plans, and batch processing.</p>
+            <span class="portfolio-tag">PHP</span>
+            <span class="portfolio-tag">Custom MVC</span>
+            <span class="portfolio-tag">AI/ML</span>
+            <span class="portfolio-tag">Bootstrap 5</span>
+            <br>
+            <a href="https://laqta.ai/" target="_blank" rel="noopener" class="portfolio-link">Visit Site <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="testimonials-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Client Testimonials</h2>
+      <p class="section-subtitle">Real reviews from our Upwork clients. Every project delivered with dedication, every client treated like a partner.</p>
+    </div>
+
+    <div class="testimonial-slider-wrapper" data-aos="fade-up">
+      <div class="testimonial-track" id="testimonialTrack">
+
+        <!-- 1. Nadir Ali -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">CRUD REST API Development</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Laxman delivered good work on this PHP development project and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I enjoyed working with Laxman and will likely have additional jobs for him in the future."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">
+                <img src="./assets/images/clients/nadir-ali.webp" alt="Nadir Ali">
+              </div>
+              <div class="testimonial-author-info">
+                <h6>Nadir Ali</h6>
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Saudi Arabia</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Scott Jason - Watermarking -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">PHP Photo Watermarking Script</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Laxman did a great job creating a custom watermark script for my photo booth business."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">SJ</div>
+              <div class="testimonial-author-info">
+                <h6>Scott Jason</h6>
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Las Vegas, United States</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Scott Jason - PHP Script -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">PHP Script Modification</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Laxman helped modify a current PHP script I have and did it effortlessly."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">SJ</div>
+              <div class="testimonial-author-info">
+                <h6>Scott Jason</h6>
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Las Vegas, United States</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Lance Carbinger -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">jQuery Ajax Project</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"He did everything I asked and did it quickly, if you need a project done quickly and done right Laxman is your guy :)"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">LC</div>
+              <div class="testimonial-author-info">
+                <h6>Lance Carbinger</h6>
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Glendale, United States</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Tarik Gyanggyang -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">JavaScript & PHP Development</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Laxman is a great freelancer. He initially misunderstood the project, but he quickly fixed it. I'll definitely work with him again. Thank you!"</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">TG</div>
+              <div class="testimonial-author-info">
+                <h6>Tarik Gyanggyang</h6>
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Debrecen, Hungary</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Sylvester Leach -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">CodeIgniter Issue Fix</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Will use again."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">
+                <img src="./assets/images/clients/sylvester-leach.jfif" alt="Sylvester Leach">
+              </div>
+              <div class="testimonial-author-info">
+                <h6>Sylvester Leach</h6>
+                <small>GGT Electronics</small>
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Ft Lauderdale, United States</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Hrishi S - Delivering project -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">Full Stack CodeIgniter Development</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Laxman has helped us delivering our project quickly. He has skills required to deliver the project in Code Ignitor."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">HS</div>
+              <div class="testimonial-author-info">
+                <h6>Hrishi S</h6>
+
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Hrishi S - Deadline -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">Custom Form Development</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Laxman delivered the expected functionality within the deadline. He also accommodated couple of change requests which were added later. Appreciate the effort he has put in to deliver this project on time."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">HS</div>
+              <div class="testimonial-author-info">
+                <h6>Hrishi S</h6>
+
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Sabha Varadhan -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">PHP Booking System Fix</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Overall ok."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">
+                <img src="./assets/images/clients/sabha-varadhan.jfif" alt="Sabha Varadhan">
+              </div>
+              <div class="testimonial-author-info">
+                <h6>Sabha Varadhan</h6>
+
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Chennai, India</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Maheswaran S -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">CodeIgniter Migration</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Knowledgeable and friendly. Quick turn around time. Recommended."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">MS</div>
+              <div class="testimonial-author-info">
+                <h6>Maheswaran S</h6>
+
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Chennai, India</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Hrishi S - APIs -->
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <i class="fas fa-quote-right quote-icon"></i>
+            <span class="project-label">PHP & MySQL API Development</span>
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              <span class="rating-text">5.0</span>
+            </div>
+            <p class="review-text">"Laxman has helped us delivering the APIs. He has gone beyond his responsibilities to deliver the functional APIs."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-author-avatar">HS</div>
+              <div class="testimonial-author-info">
+                <h6>Hrishi S</h6>
+
+                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
+                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="slider-controls">
+        <button class="slider-btn" id="prevBtn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="nextBtn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container text-center">
+    <h2 class="section-title">Our Team</h2>
+    <p class="section-subtitle">A small but powerful team that handles everything from design to deployment.</p>
+
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-4 col-lg-3" data-aos="fade-up">
+        <div class="team-card">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%23132c5b'/%3E%3Ccircle cx='70' cy='52' r='28' fill='%23b0bec5'/%3E%3Cellipse cx='70' cy='130' rx='42' ry='38' fill='%23b0bec5'/%3E%3C/svg%3E" alt="Laxman Surve">
+          <h5>Laxman Surve</h5>
+          <p class="role">Founder & CEO</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="team-card">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%23132c5b'/%3E%3Ccircle cx='70' cy='52' r='28' fill='%23b0bec5'/%3E%3Cellipse cx='70' cy='130' rx='42' ry='38' fill='%23b0bec5'/%3E%3C/svg%3E" alt="Sadanand Surve">
+          <h5>Sadanand Surve</h5>
+          <p class="role">Co-Founder</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="team-card">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%23132c5b'/%3E%3Ccircle cx='70' cy='52' r='28' fill='%23b0bec5'/%3E%3Cellipse cx='70' cy='130' rx='42' ry='38' fill='%23b0bec5'/%3E%3Cpath d='M50 48 Q70 30 90 48' stroke='%23132c5b' stroke-width='3' fill='none'/%3E%3C/svg%3E" alt="Laxmi Surve">
+          <h5>Laxmi Surve</h5>
+          <p class="role">HR</p>
+        </div>
+      </div>
+
+      <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="50">
+        <div class="team-card">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect width='140' height='140' fill='%23132c5b'/%3E%3Ccircle cx='70' cy='52' r='28' fill='%23b0bec5'/%3E%3Cellipse cx='70' cy='130' rx='42' ry='38' fill='%23b0bec5'/%3E%3C/svg%3E" alt="Rohit Patil">
+          <h5>Rohit Patil</h5>
+          <p class="role">Developer</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="container" data-aos="fade-up">
+    <h2>Ready to Start Your Project?</h2>
+    <p>Let's discuss your idea and turn it into a powerful digital solution.</p>
+    <a href="#contact" class="btn btn-white">Get a Free Consultation</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="section-subtitle">Have a project in mind? We'd love to hear from you. Reach out and let's discuss how we can help.</p>
+    </div>
+
+    <div class="row g-4">
+
+      <div class="col-lg-5" data-aos="fade-right">
+        <div class="contact-info-card">
+          <div class="contact-info-item">
+            <div class="icon"><i class="fas fa-phone-alt"></i></div>
+            <div>
+              <h6>Phone</h6>
+              <p><a href="tel:+917083031531">+91 7083031531</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <h6>Email</h6>
+              <p><a href="mailto:shreejasoft@gmail.com">shreejasoft@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h6>Location</h6>
+              <p>India (Serving Clients Globally)</p>
+            </div>
+          </div>
+          <div class="contact-info-item">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h6>Working Hours</h6>
+              <p>Mon - Sat: 9:00 AM - 7:00 PM IST</p>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7" data-aos="fade-left">
+        <div class="contact-form-card">
+          <form id="contactForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Your Email" required>
+              </div>
+              <div class="col-md-6">
+                <input type="tel" class="form-control" placeholder="Phone Number">
+              </div>
+              <div class="col-md-6">
+                <select class="form-control">
+                  <option value="" disabled selected>Select Service</option>
+                  <option>Web Development</option>
+                  <option>Mobile App Development</option>
+                  <option>Custom Software</option>
+                  <option>UI/UX Design</option>
+                  <option>Cloud Solutions</option>
+                  <option>E-Commerce Solutions</option>
+                  <option>API Development</option>
+                  <option>Maintenance & Support</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <input type="text" class="form-control" placeholder="Project Subject">
+              </div>
+              <div class="col-12">
+                <textarea class="form-control" rows="5" placeholder="Tell us about your project..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-orange w-100">Send Message</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="./assets/images/logonew.png" alt="Shreeja Software Solutions" class="footer-logo">
+          <div class="footer-brand-text">
+            <span class="fb-name">SHREEJA <span>SOFTWARE</span></span>
+            <span class="fb-sub">Solutions</span>
+            <span class="fb-tagline">Your Vision, Our Technology</span>
+          </div>
+        </div>
+        <p class="footer-desc">We are a passionate team of developers and designers building digital solutions that empower businesses worldwide. Your success is our mission.</p>
+        <div class="social-links">
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h5 class="footer-heading">Quick Links</h5>
+        <ul class="footer-links">
+          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+          <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+          <li><a href="#portfolio"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
+          <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h5 class="footer-heading">Our Services</h5>
+        <ul class="footer-links">
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Web Development</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Mobile Apps</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Custom Software</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> UI/UX Design</a></li>
+          <li><a href="#services"><i class="fas fa-chevron-right"></i> Cloud Solutions</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h5 class="footer-heading">Contact Info</h5>
+        <ul class="footer-links">
+          <li><a href="tel:+917083031531"><i class="fas fa-phone-alt"></i> +91 7083031531</a></li>
+          <li><a href="mailto:shreejasoft@gmail.com"><i class="fas fa-envelope"></i> shreejasoft@gmail.com</a></li>
+          <li><span class="footer-location"><i class="fas fa-map-marker-alt"></i> India</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-legal-links">
+        <a href="./terms.html">Terms & Conditions</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./faq.html">FAQs</a>
+      </div>
+      &copy; 2026 Shreeja Software Solutions. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/917083031531" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- SCRIPTS -->
+<script src="./assets/js/bootstrap.bundle.min.js"></script>
+<script src="./assets/js/aos.js"></script>
+<script>
+  // Init AOS
+  AOS.init({ duration: 400, once: true, offset: 50, delay: 0 });
+
+  // Preloader
+  window.addEventListener('load', function() {
+    document.getElementById('preloader').classList.add('fade-out');
+    setTimeout(function() {
+      document.getElementById('preloader').style.display = 'none';
+    }, 500);
+  });
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', function() {
+    var nav = document.getElementById('mainNav');
+    var backToTop = document.getElementById('backToTop');
+
+    if (window.scrollY > 80) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+
+    if (window.scrollY > 400) {
+      backToTop.classList.add('show');
+    } else {
+      backToTop.classList.remove('show');
+    }
+  });
+
+  // Back to top
+  document.getElementById('backToTop').addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Stat counter animation
+  function animateCounters() {
+    var counters = document.querySelectorAll('.stat-number');
+    counters.forEach(function(counter) {
+      var target = parseInt(counter.getAttribute('data-count'));
+      var current = 0;
+      var increment = Math.ceil(target / 60);
+      var timer = setInterval(function() {
+        current += increment;
+        if (current >= target) {
+          counter.textContent = target + '+';
+          clearInterval(timer);
+        } else {
+          counter.textContent = current + '+';
+        }
+      }, 30);
+    });
+  }
+
+  // Trigger counter animation when stats section is visible
+  var statsObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        animateCounters();
+        statsObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  var statsSection = document.querySelector('.stats-section');
+  if (statsSection) statsObserver.observe(statsSection);
+
+  // Smooth scroll for nav links & close mobile menu
+  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Close mobile nav
+        var navCollapse = document.getElementById('nav');
+        if (navCollapse.classList.contains('show')) {
+          new bootstrap.Collapse(navCollapse).hide();
+        }
+      }
+    });
+  });
+
+  // Contact form handler
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var btn = this.querySelector('button[type="submit"]');
+    var originalText = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    // Simulate sending (replace with actual backend integration)
+    setTimeout(function() {
+      btn.textContent = 'Message Sent!';
+      btn.style.background = '#28a745';
+
+      setTimeout(function() {
+        btn.textContent = originalText;
+        btn.style.background = '';
+        btn.disabled = false;
+        document.getElementById('contactForm').reset();
+      }, 2500);
+    }, 1000);
+  });
+
+  // Testimonial Slider
+  (function() {
+    var track = document.getElementById('testimonialTrack');
+    var slides = track.querySelectorAll('.testimonial-slide');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var dotsContainer = document.getElementById('sliderDots');
+    var currentPage = 0;
+    var autoInterval;
+
+    function getPerView() {
+      return window.innerWidth <= 767 ? 1 : 2;
+    }
+
+    function getTotalPages() {
+      return Math.ceil(slides.length / getPerView());
+    }
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      for (var i = 0; i < getTotalPages(); i++) {
+        var dot = document.createElement('button');
+        dot.className = 'slider-dot' + (i === currentPage ? ' active' : '');
+        dot.addEventListener('click', (function(idx) {
+          return function() { goTo(idx); };
+        })(i));
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function update() {
+      // Each slide is 50% wide (or 100% on mobile), so moving by perView * 50%
+      var pv = getPerView();
+      var shiftPercent = currentPage * pv * (100 / pv);
+      // Simpler: each page = 100% of container width
+      track.style.transform = 'translateX(-' + (currentPage * 100) + '%)';
+
+      dotsContainer.querySelectorAll('.slider-dot').forEach(function(d, i) {
+        d.className = 'slider-dot' + (i === currentPage ? ' active' : '');
+      });
+    }
+
+    function goTo(page) {
+      var total = getTotalPages();
+      currentPage = ((page % total) + total) % total;
+      update();
+      resetAuto();
+    }
+
+    function startAuto() { autoInterval = setInterval(function() { goTo(currentPage + 1); }, 5000); }
+    function resetAuto() { clearInterval(autoInterval); startAuto(); }
+
+    prevBtn.addEventListener('click', function() { goTo(currentPage - 1); });
+    nextBtn.addEventListener('click', function() { goTo(currentPage + 1); });
+
+    track.addEventListener('mouseenter', function() { clearInterval(autoInterval); });
+    track.addEventListener('mouseleave', startAuto);
+
+    // Touch swipe
+    var tx = 0;
+    track.addEventListener('touchstart', function(e) { tx = e.changedTouches[0].screenX; clearInterval(autoInterval); }, { passive: true });
+    track.addEventListener('touchend', function(e) {
+      var diff = tx - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 50) goTo(currentPage + (diff > 0 ? 1 : -1));
+      startAuto();
+    }, { passive: true });
+
+    window.addEventListener('resize', function() { currentPage = 0; buildDots(); update(); });
+
+    buildDots();
+    update();
+    startAuto();
+  })();
+</script>
+
+</body>
+</html>
