@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shreeja Soft | Web, Mobile & Custom Software Development</title>
+  <title>Shreeja Soft | Web, Mobile &amp; Custom Software Development</title>
   <meta name="description" content="Shreeja Software Solutions delivers high-quality web development, mobile apps, custom software, UI/UX design, and cloud solutions to clients worldwide.">
   <meta name="keywords" content="software development, web development, mobile apps, custom software, UI/UX design, India, IT services">
   <meta name="author" content="Shreeja Software Solutions">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#0B3C73">
+  <meta name="theme-color" content="#0B1F3A">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shreeja Soft">
-  <meta property="og:title" content="Shreeja Soft | Web, Mobile & Custom Software Development">
+  <meta property="og:title" content="Shreeja Soft | Web, Mobile &amp; Custom Software Development">
   <meta property="og:description" content="Shreeja Software Solutions delivers high-quality web development, mobile apps, custom software, UI/UX design, and cloud solutions to clients worldwide.">
   <meta property="og:image" content="https://www.shreejasoft.com/assets/images/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shreeja Soft | Web, Mobile & Custom Software Development">
+  <meta name="twitter:title" content="Shreeja Soft | Web, Mobile &amp; Custom Software Development">
   <meta name="twitter:description" content="Shreeja Software Solutions delivers high-quality web development, mobile apps, custom software, UI/UX design, and cloud solutions to clients worldwide.">
   <meta name="twitter:image" content="https://www.shreejasoft.com/assets/images/og-image.png">
 
@@ -29,22 +29,17 @@
   <!-- CSS -->
   <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
   <link href="./assets/css/all.min.css" rel="stylesheet">
-  <link href="./assets/css/aos.css" rel="stylesheet">
   <link href="./assets/css/style.css" rel="stylesheet">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Shreeja Soft","legalName":"Shreeja Software Solutions",
    "url":"https://www.shreejasoft.com/","logo":"https://www.shreejasoft.com/assets/images/logonew.png",
    "slogan":"Innovative Solutions for a Better Tomorrow","email":"shreejasoft@gmail.com","telephone":"+91-7083031531",
-   "address":{"@type":"PostalAddress","addressCountry":"IN"}}
+   "address":{"@type":"PostalAddress","addressCountry":"IN"},
+   "sameAs":["https://www.upwork.com/freelancers/~01d01339398b9242cd"]}
   </script>
 </head>
 <body>
-
-<!-- PRELOADER -->
-<div class="preloader" id="preloader" aria-hidden="true">
-  <img src="./assets/images/brand/shreeja-soft-mark.svg" alt="">
-  <div class="bar"></div>
-</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg fixed-top site-nav" id="mainNav" aria-label="Main navigation">
@@ -57,15 +52,12 @@
     </button>
     <div class="collapse navbar-collapse" id="nav">
       <ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
         <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-        <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+        <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
-      <a href="#contact" class="btn btn-cta nav-cta">Get Free Quote</a>
+      <a href="#contact" class="btn btn-cta nav-cta" data-quote>Get a quote</a>
     </div>
   </div>
 </nav>
@@ -73,42 +65,63 @@
 <main>
 <!-- HERO -->
 <header id="home" class="hero">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="container">
     <div class="row align-items-center gy-5 gx-lg-5">
-      <div class="col-lg-6" data-aos="fade-up">
-        <span class="hero-badge"><i class="fas fa-globe-asia"></i> Trusted by Clients Worldwide</span>
-        <h1>Transforming Ideas Into <span class="accent">Powerful Software</span></h1>
-        <p class="lead">We design and develop high-quality web applications, mobile apps, and custom software solutions that drive business growth and deliver real results.</p>
+      <div class="col-lg-6">
+        <span class="eyebrow"><i class="fas fa-circle"></i> Senior team · Based in India · Clients worldwide</span>
+        <h1>Software that helps your business <span class="nw"><span class="grad"><span id="rotator">grow</span></span><span class="dot">.</span></span></h1>
+        <p class="lead">Websites, mobile apps and custom software, built by a small senior team for clients around the world.</p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-cta btn-lg">Get Free Quote</a>
-          <a href="#services" class="btn btn-ghost btn-lg">Explore Services</a>
+          <a href="#contact" class="btn btn-cta btn-lg" data-quote>Get a free quote</a>
+          <a href="#work" class="btn btn-ghost btn-lg">See our work</a>
         </div>
-        <div class="hero-checks">
-          <span><i class="fas fa-check"></i>7+ years experience</span>
-          <span><i class="fas fa-check"></i>Clients in 4 countries</span>
-          <span><i class="fas fa-check"></i>Free consultation</span>
+        <div class="hero-proof">
+          <span class="stars" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+          <a href="https://www.upwork.com/freelancers/~01d01339398b9242cd" target="_blank" rel="noopener" class="upwork-pill"><i class="fab fa-upwork"></i><b>5.0</b> on Upwork · 11 verified reviews <i class="fas fa-arrow-up-right-from-square ext"></i></a>
         </div>
       </div>
-      <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
-        <div class="hero-visual">
-          <span class="chip c1"><i class="fas fa-bolt"></i> Agile delivery</span>
-          <span class="chip c2"><i class="fas fa-star star"></i> 5.0 Upwork rating</span>
-          <div class="hero-photo">
-            <img src="./assets/images/hero/hero-bg.jpg" alt="Developer laptop showing code" width="1400" height="932" fetchpriority="high">
+      <div class="col-lg-6">
+        <div class="hv" id="hv" aria-label="Illustration of a website, code and mobile app built by Shreeja Soft" role="img">
+          <div class="hv-glow g1"></div><div class="hv-glow g2"></div>
+          <div class="hv-ring r1"></div><div class="hv-ring r2"></div>
+          <div class="hv-browser" data-depth="10">
+            <div class="hv-bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+            <div class="hv-body">
+              <div class="hv-kpis">
+                <div><small>Visitors</small><b>24.8k</b><em>+18%</em></div>
+                <div><small>Orders</small><b>1,284</b><em>+32%</em></div>
+                <div><small>Revenue</small><b>$48k</b><em>+128%</em></div>
+              </div>
+              <svg class="hv-chart" viewBox="0 0 300 100" preserveAspectRatio="none">
+                <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0DB3C3" stop-opacity=".35"/><stop offset="1" stop-color="#0DB3C3" stop-opacity="0"/></linearGradient></defs>
+                <path class="area" d="M0 82 C30 70 50 78 80 58 S130 62 160 40 S220 46 250 22 S285 14 300 8 V100 H0Z" fill="url(#cg)"/>
+                <path class="line" pathLength="1" d="M0 82 C30 70 50 78 80 58 S130 62 160 40 S220 46 250 22 S285 14 300 8" fill="none" stroke="#14409F" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="hv-bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:75%"></i></div>
+            </div>
           </div>
-          <div class="enquiry">
-            <h2>Quick enquiry</h2>
-            <p class="sub">Tell us what you need - no commitment.</p>
-            <form id="quickForm">
-              <label for="quickService">Service</label>
-              <select class="form-select" id="quickService" required>
-                <option value="" disabled selected>Select a service</option><option>Web Development</option><option>Mobile App Development</option><option>Custom Software</option><option>UI/UX Design</option><option>Cloud Solutions</option><option>E-Commerce Solutions</option><option>API Development</option><option>Maintenance &amp; Support</option><option>Other</option>
-              </select>
-              <label for="quickPhone">Mobile number</label>
-              <input type="tel" class="form-control" id="quickPhone" placeholder="+91 98XXXXXXXX" autocomplete="tel">
-              <button type="submit" class="btn btn-cta">Continue</button>
-            </form>
+          <div class="hv-code" data-depth="18">
+            <div class="hv-dots"><i></i><i></i><i></i></div>
+<pre><span class="k">const</span> app = <span class="f">build</span>({
+  speed: <span class="s">'fast'</span>,
+  quality: <span class="n">100</span>
+});
+app.<span class="f">launch</span>();<span class="caret"></span></pre>
           </div>
+          <div class="hv-phone" data-depth="26">
+            <div class="hv-notch"></div>
+            <div class="hv-app"><div class="hv-avatar"><i class="fas fa-bolt"></i></div><b>Your App</b><span></span><span class="s2"></span>
+              <div class="hv-btn">Get started</div></div>
+          </div>
+          <div class="float-card fc-quote"><i class="fas fa-bolt"></i><div><strong>Quote in 24 hours</strong><span>Free, no commitment</span></div></div>
+          <a class="float-card fc-clients" href="https://www.upwork.com/freelancers/~01d01339398b9242cd" target="_blank" rel="noopener">
+            <div class="avatars"><img src="./assets/images/clients/nadir-ali.webp" alt="" width="36" height="36"><img src="./assets/images/clients/sylvester-leach.jfif" alt="" width="36" height="36"><img src="./assets/images/clients/sabha-varadhan.jfif" alt="" width="36" height="36"></div>
+            <div><strong>5.0 <i class="fas fa-star"></i> on Upwork</strong><span>Clients in 4 countries</span></div>
+          </a>
+          <div class="chip c1"><i class="fab fa-js"></i> JavaScript</div>
+          <div class="chip c2"><i class="fab fa-php"></i> PHP</div>
+          <div class="chip c3"><i class="fas fa-robot"></i> AI</div>
         </div>
       </div>
     </div>
@@ -116,609 +129,288 @@
 </header>
 
 <!-- STATS -->
-<div class="stats-wrap">
+<div class="stats">
   <div class="container">
-    <div class="stats-card">
-      <div class="row g-3">
-        <div class="col-6 col-md-3" data-aos="fade-up"><div class="stat-item"><div class="stat-number" data-count="20">20+</div><div class="stat-label">Projects Delivered</div></div></div>
-        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="60"><div class="stat-item"><div class="stat-number" data-count="8">8+</div><div class="stat-label">Happy Clients</div></div></div>
-        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="120"><div class="stat-item"><div class="stat-number" data-count="7">7+</div><div class="stat-label">Years Experience</div></div></div>
-        <div class="col-6 col-md-3" data-aos="fade-up" data-aos-delay="180"><div class="stat-item"><div class="stat-number" data-count="4">4+</div><div class="stat-label">Countries Served</div></div></div>
-      </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-number" data-count="20">20+</div><div class="stat-label">Projects delivered</div></div>
+      <div class="stat-item"><div class="stat-number" data-count="8">8+</div><div class="stat-label">Happy clients</div></div>
+      <div class="stat-item"><div class="stat-number" data-count="7">7+</div><div class="stat-label">Years of experience</div></div>
+      <div class="stat-item"><div class="stat-number" data-count="4">4+</div><div class="stat-label">Countries served</div></div>
     </div>
   </div>
 </div>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="container">
-    <div class="row align-items-center gy-5 gx-lg-5">
-      <div class="col-lg-6" data-aos="fade-right">
-        <div class="about-image-wrapper">
-          <img src="./assets/images/about/team.jpg" alt="Shreeja Software Solutions team at work" class="img-fluid" loading="lazy" width="1400" height="919">
-          <div class="about-experience-badge">
-            <span class="number">7+</span>
-            <span class="text">Years of<br>Excellence</span>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-6" data-aos="fade-left">
-        <div class="about-content">
-          <span class="eyebrow">About us</span>
-          <h2>Who We Are</h2>
-          <p>Shreeja Software Solutions is a full-service IT company based in India, dedicated to delivering world-class software solutions to businesses across the globe. We combine technical expertise with creative thinking to build products that make a difference.</p>
-          <p>From startups to established enterprises, we partner with organizations to turn their vision into reality through reliable, scalable, and innovative technology solutions.</p>
-          <ul class="about-list">
-            <li><i class="fas fa-check-circle"></i> End-to-end project development and support</li>
-            <li><i class="fas fa-check-circle"></i> Agile methodology for faster delivery</li>
-            <li><i class="fas fa-check-circle"></i> Transparent communication and reporting</li>
-            <li><i class="fas fa-check-circle"></i> Dedicated team for every project</li>
-            <li><i class="fas fa-check-circle"></i> Post-launch maintenance and updates</li>
-            <li><i class="fas fa-check-circle"></i> Competitive pricing with no hidden costs</li>
-          </ul>
-          <a href="#contact" class="btn btn-cta">Let's Talk</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- TECH MARQUEE -->
+<div class="marquee" aria-label="Technologies we work with"><div class="marquee-track"><span>PHP</span><span>CodeIgniter</span><span>JavaScript</span><span>jQuery &amp; Ajax</span><span>MySQL</span><span>REST APIs</span><span>Bootstrap</span><span>Chrome Extensions</span><span>Salla</span><span>AI / ML</span><span>PHP</span><span>CodeIgniter</span><span>JavaScript</span><span>jQuery &amp; Ajax</span><span>MySQL</span><span>REST APIs</span><span>Bootstrap</span><span>Chrome Extensions</span><span>Salla</span><span>AI / ML</span></div></div>
 
 <!-- SERVICES -->
-<section id="services" class="bg-soft">
+<section id="services">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">What we do</span>
-      <h2 class="section-title">Our Services</h2>
-      <p class="section-subtitle">We offer a comprehensive range of IT services tailored to meet your business needs and drive digital transformation.</p>
+      <h2 class="section-title">What we build</h2>
+      <p class="section-subtitle">Pick a service to get a quote.</p>
     </div>
-    <div class="row g-4">
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-code"></i></div>
-          <h3>Web Development</h3>
-          <p>Custom websites and web applications built with modern frameworks like React, Angular, Vue.js, Laravel, and Node.js. Responsive, fast, and SEO-optimized.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
-          <h3>Mobile App Development</h3>
-          <p>Native and cross-platform mobile applications for Android and iOS using React Native, Flutter, and native technologies. Smooth UX and high performance.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-cogs"></i></div>
-          <h3>Custom Software</h3>
-          <p>Tailored software solutions to automate workflows, manage operations, and solve complex business challenges. Built to scale with your growth.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
-          <h3>UI/UX Design</h3>
-          <p>User-centered design that creates intuitive, beautiful interfaces. From wireframes to high-fidelity prototypes, we design experiences that users love.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-cloud"></i></div>
-          <h3>Cloud Solutions</h3>
-          <p>Cloud architecture, deployment, and management on AWS, Azure, and Google Cloud. Scalable infrastructure that grows with your business needs.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-plug"></i></div>
-          <h3>API Development &amp; Integration</h3>
-          <p>RESTful and GraphQL API development. Seamless integration with third-party services, payment gateways, CRMs, and enterprise systems.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-shopping-cart"></i></div>
-          <h3>E-Commerce Solutions</h3>
-          <p>Complete e-commerce platforms with custom storefronts, payment integration, inventory management, and analytics. Shopify, WooCommerce, and custom builds.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="80">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-database"></i></div>
-          <h3>Database &amp; Backend</h3>
-          <p>Robust backend architecture with optimized database design. MySQL, PostgreSQL, MongoDB, Firebase - built for performance and reliability.</p>
-        </article>
-      </div>
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="160">
-        <article class="service-card">
-          <div class="service-icon"><i class="fas fa-headset"></i></div>
-          <h3>Maintenance &amp; Support</h3>
-          <p>Ongoing technical support, bug fixes, performance optimization, and feature enhancements. We keep your applications running smoothly 24/7.</p>
-        </article>
+    <div class="service-grid">
+      <a class="service feature" href="#contact" data-quote data-service="Web Development">
+        <span class="service-icon"><i class="fas fa-code"></i></span>
+        <h3>Web Development</h3>
+        <p>Fast, SEO-ready websites and web apps that turn visitors into customers.</p>
+        <i class="fas fa-arrow-right go" aria-hidden="true"></i>
+      </a>
+      <a class="service " href="#contact" data-quote data-service="Mobile App">
+        <span class="service-icon"><i class="fas fa-mobile-alt"></i></span>
+        <h3>Mobile Apps</h3>
+        <p>Android and iOS apps people enjoy using.</p>
+        <i class="fas fa-arrow-right go" aria-hidden="true"></i>
+      </a>
+      <a class="service " href="#contact" data-quote data-service="Custom Software">
+        <span class="service-icon"><i class="fas fa-cogs"></i></span>
+        <h3>Custom Software</h3>
+        <p>Tools that automate your daily work.</p>
+        <i class="fas fa-arrow-right go" aria-hidden="true"></i>
+      </a>
+      <a class="service " href="#contact" data-quote data-service="UI/UX Design">
+        <span class="service-icon"><i class="fas fa-paint-brush"></i></span>
+        <h3>UI/UX Design</h3>
+        <p>Clean, easy interfaces from sketch to final design.</p>
+        <i class="fas fa-arrow-right go" aria-hidden="true"></i>
+      </a>
+      <a class="service " href="#contact" data-quote data-service="E-Commerce">
+        <span class="service-icon"><i class="fas fa-shopping-cart"></i></span>
+        <h3>E-Commerce</h3>
+        <p>Online stores with payments and inventory.</p>
+        <i class="fas fa-arrow-right go" aria-hidden="true"></i>
+      </a>
+      <a class="service " href="#contact" data-quote data-service="Cloud & API">
+        <span class="service-icon"><i class="fas fa-cloud"></i></span>
+        <h3>Cloud &amp; API</h3>
+        <p>Integrations, backends and hosting that scale.</p>
+        <i class="fas fa-arrow-right go" aria-hidden="true"></i>
+      </a>
+      <a class="service " href="#contact" data-quote data-service="Maintenance & Support">
+        <span class="service-icon"><i class="fas fa-headset"></i></span>
+        <h3>Support</h3>
+        <p>Fixes, updates and monitoring after launch.</p>
+        <i class="fas fa-arrow-right go" aria-hidden="true"></i>
+      </a>
+      <div class="service-cta">
+        <h3>Not sure what you need?</h3>
+        <p>Tell us your idea and we will suggest the best way to build it.</p>
+        <a href="#contact" class="btn btn-white" data-quote>Get a free quote</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- WHY CHOOSE US -->
+<!-- WORK -->
+<section id="work" class="bg-soft">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Recent work</h2>
+      <p class="section-subtitle">Products we built for a client in Saudi Arabia, a partnership of 7+ years.</p>
+    </div>
+    <div class="work-grid">
+      <article class="work-card">
+        <div class="work-img"><img src="./assets/images/portfolio/dropshipsa.webp" alt="DropshipSA dropshipping platform" loading="lazy" width="1000" height="630"></div>
+        <div class="work-body">
+          <h3>DropshipSA</h3>
+          <p>A dropshipping platform that connects Saudi stores with AliExpress.</p>
+          <div class="work-tags"><span>PHP</span><span>JavaScript</span><span>Bootstrap</span></div>
+          <a href="https://dropshipsa.com/" target="_blank" rel="noopener" class="work-link">Visit site <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="work-card">
+        <div class="work-img contain"><img src="./assets/images/portfolio/chromeextensions.jpg" alt="DropshipSA Chrome extension" loading="lazy" width="422" height="642"></div>
+        <div class="work-body">
+          <h3>DropshipSA Chrome Extension</h3>
+          <p>Import products from AliExpress to your store in one click.</p>
+          <div class="work-tags"><span>JavaScript</span><span>Chrome API</span><span>REST API</span></div>
+          <a href="https://chromewebstore.google.com/detail/dropship-%D8%AF%D8%B1%D9%88%D8%A8%D8%B4%D9%8A%D8%A8/choeplekfpknnlolmcmgpbblkilnengn" target="_blank" rel="noopener" class="work-link">View on Chrome Store <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="work-card">
+        <div class="work-img"><img src="./assets/images/portfolio/fomoo.webp" alt="Fomoo social proof notifications" loading="lazy" width="1000" height="630"></div>
+        <div class="work-body">
+          <h3>Fomoo</h3>
+          <p>Social proof popups for online stores, with over 39 million notifications shown.</p>
+          <div class="work-tags"><span>PHP</span><span>JavaScript</span><span>Salla</span></div>
+          <a href="http://fomoo.net/" target="_blank" rel="noopener" class="work-link">Visit site <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="work-card">
+        <div class="work-img"><img src="./assets/images/portfolio/laqta.webp" alt="Laqta.ai AI product photography" loading="lazy" width="1000" height="630"></div>
+        <div class="work-body">
+          <h3>Laqta.ai</h3>
+          <p>AI product photos and ready-to-publish ads for e-commerce stores.</p>
+          <div class="work-tags"><span>PHP</span><span>AI/ML</span><span>Bootstrap</span></div>
+          <a href="https://laqta.ai/" target="_blank" rel="noopener" class="work-link">Visit site <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
 <section id="why-us">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Why Shreeja Soft</span>
-      <h2 class="section-title">Why Choose Us</h2>
-      <p class="section-subtitle">We're not just developers - we're your technology partners committed to your success.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
-        <div class="why-card">
-          <div class="icon-circle"><i class="fas fa-medal"></i></div>
-          <h3>Quality First</h3>
-          <p>Every line of code is reviewed, tested, and optimized. We deliver production-ready solutions that stand the test of time.</p>
-        </div>
+    <div class="why-grid">
+      <div>
+        <h2>A small team that treats your project as its own.</h2>
+        <p class="intro">Shreeja Software Solutions is an IT company based in India. We work with startups and established businesses, and stay with them after launch.</p>
+        <a href="#contact" class="btn btn-cta" data-quote>Start a project</a>
       </div>
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
-        <div class="why-card">
-          <div class="icon-circle"><i class="fas fa-clock"></i></div>
-          <h3>On-Time Delivery</h3>
-          <p>We respect deadlines. Our agile process ensures milestones are met and projects are delivered when promised.</p>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
-        <div class="why-card">
-          <div class="icon-circle"><i class="fas fa-comments"></i></div>
-          <h3>Clear Communication</h3>
-          <p>Regular updates, transparent reporting, and responsive communication throughout every project phase.</p>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
-        <div class="why-card">
-          <div class="icon-circle"><i class="fas fa-tags"></i></div>
-          <h3>Competitive Pricing</h3>
-          <p>Top-quality work at fair prices. No hidden costs, no surprises - just honest, value-driven pricing.</p>
-        </div>
-      </div>
+      <ul class="why-points">
+        <li><i class="fas fa-medal"></i><h3>Quality first</h3><p>Every release is reviewed and tested.</p></li>
+        <li><i class="fas fa-clock"></i><h3>On time</h3><p>Milestones are agreed and met.</p></li>
+        <li><i class="fas fa-comments"></i><h3>Clear updates</h3><p>You always know where things stand.</p></li>
+        <li><i class="fas fa-headset"></i><h3>Support after launch</h3><p>Fixes and updates when you need them.</p></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- OUR PROCESS -->
-<section id="process" class="process-section">
+<!-- PROCESS -->
+<section id="process" class="process">
   <div class="container">
     <div class="section-head">
-      <span class="eyebrow">Our process</span>
-      <h2 class="section-title">How We Work</h2>
-      <p class="section-subtitle">Our proven development process ensures quality delivery from concept to launch.</p>
+      <h2 class="section-title">How we work</h2>
+      <p class="section-subtitle">Four steps from first call to launch.</p>
     </div>
-    <div class="row g-4">
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
-        <div class="process-step">
-          <div class="process-number">1</div>
-          <h3>Discovery</h3>
-          <p>We understand your requirements, goals, and challenges through detailed discussions.</p>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="80">
-        <div class="process-step">
-          <div class="process-number">2</div>
-          <h3>Design</h3>
-          <p>Our designers create wireframes and prototypes that bring your vision to life.</p>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="160">
-        <div class="process-step">
-          <div class="process-number">3</div>
-          <h3>Develop</h3>
-          <p>Our engineers build your solution using best practices and modern technologies.</p>
-        </div>
-      </div>
-      <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="240">
-        <div class="process-step">
-          <div class="process-number">4</div>
-          <h3>Deliver</h3>
-          <p>Thorough testing, deployment, and ongoing support to ensure lasting success.</p>
-        </div>
-      </div>
-    </div>
+    <ol class="steps">
+      <li><h3>Discuss</h3><p>We learn your goals and agree on scope.</p></li>
+      <li><h3>Design</h3><p>You see wireframes and prototypes first.</p></li>
+      <li><h3>Build</h3><p>We develop in short cycles with regular demos.</p></li>
+      <li><h3>Launch</h3><p>We test, deploy and keep supporting you.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- TECHNOLOGIES -->
-<section id="technologies">
+<!-- REVIEWS -->
+<section id="reviews" class="bg-soft">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Tech stack</span>
-      <h2 class="section-title">Technologies We Use</h2>
-      <p class="section-subtitle">We work with the latest and most reliable technologies to build robust solutions.</p>
-    </div>
-    <div class="tech-grid" data-aos="fade-up">
-      <div class="tech-badge"><i class="fab fa-react"></i> React</div>
-      <div class="tech-badge"><i class="fab fa-angular"></i> Angular</div>
-      <div class="tech-badge"><i class="fab fa-vuejs"></i> Vue.js</div>
-      <div class="tech-badge"><i class="fab fa-node-js"></i> Node.js</div>
-      <div class="tech-badge"><i class="fab fa-laravel"></i> Laravel</div>
-      <div class="tech-badge"><i class="fab fa-php"></i> PHP</div>
-      <div class="tech-badge"><i class="fab fa-python"></i> Python</div>
-      <div class="tech-badge"><i class="fab fa-java"></i> Java</div>
-      <div class="tech-badge"><i class="fab fa-js"></i> JavaScript</div>
-      <div class="tech-badge"><i class="fas fa-database"></i> MySQL</div>
-      <div class="tech-badge"><i class="fas fa-database"></i> MongoDB</div>
-      <div class="tech-badge"><i class="fas fa-database"></i> PostgreSQL</div>
-      <div class="tech-badge"><i class="fab fa-aws"></i> AWS</div>
-      <div class="tech-badge"><i class="fab fa-docker"></i> Docker</div>
-      <div class="tech-badge"><i class="fab fa-android"></i> Android</div>
-      <div class="tech-badge"><i class="fab fa-apple"></i> iOS</div>
-      <div class="tech-badge"><i class="fas fa-fire"></i> Firebase</div>
-      <div class="tech-badge"><i class="fab fa-wordpress"></i> WordPress</div>
-      <div class="tech-badge"><i class="fab fa-shopify"></i> Shopify</div>
-      <div class="tech-badge"><i class="fab fa-figma"></i> Figma</div>
-    </div>
-  </div>
-</section>
-
-<!-- PORTFOLIO -->
-<section id="portfolio" class="bg-soft">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Our work</span>
-      <h2 class="section-title">Recent Projects</h2>
-      <p class="section-subtitle">Real projects we've designed and developed for our long-term client in Saudi Arabia, a partnership spanning over 7 years and counting.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
-        <article class="portfolio-card">
-          <div class="portfolio-img-wrap">
-            <img src="./assets/images/portfolio/dropshipsa.webp" alt="DropshipSA - Dropshipping Platform" loading="lazy" width="1000" height="630">
-          </div>
-          <div class="portfolio-body">
-            <h3>DropshipSA</h3>
-            <p>A complete dropshipping platform connecting Saudi stores with AliExpress. Features product import, order management, profit calculator, and a dedicated Chrome Extension for seamless product sourcing.</p>
-            <div class="portfolio-tags"><span class="portfolio-tag">PHP</span><span class="portfolio-tag">Custom MVC</span><span class="portfolio-tag">JavaScript</span><span class="portfolio-tag">Bootstrap 5</span></div>
-            <a href="https://dropshipsa.com/" target="_blank" rel="noopener" class="portfolio-link">Visit Site <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </article>
-      </div>
-      <div class="col-md-6" data-aos="fade-up" data-aos-delay="80">
-        <article class="portfolio-card">
-          <div class="portfolio-img-wrap contain">
-            <img src="./assets/images/portfolio/chromeextensions.jpg" alt="DropshipSA Chrome Extension" loading="lazy" width="1000" height="630">
-          </div>
-          <div class="portfolio-body">
-            <h3>DropshipSA Chrome Extension</h3>
-            <p>A browser extension built for the DropshipSA platform, enabling users to import products directly from AliExpress to their store with one click, track prices, and manage listings effortlessly.</p>
-            <div class="portfolio-tags"><span class="portfolio-tag">JavaScript</span><span class="portfolio-tag">Chrome API</span><span class="portfolio-tag">REST API</span></div>
-            <a href="https://chromewebstore.google.com/detail/dropship-%D8%AF%D8%B1%D9%88%D8%A8%D8%B4%D9%8A%D8%A8/choeplekfpknnlolmcmgpbblkilnengn" target="_blank" rel="noopener" class="portfolio-link">View on Chrome Store <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </article>
-      </div>
-      <div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
-        <article class="portfolio-card">
-          <div class="portfolio-img-wrap">
-            <img src="./assets/images/portfolio/fomoo.webp" alt="Fomoo - Social Proof Notifications" loading="lazy" width="1000" height="630">
-          </div>
-          <div class="portfolio-body">
-            <h3>Fomoo</h3>
-            <p>A social proof and notification SaaS platform for e-commerce stores. Over 39 million notifications displayed, featuring real-time popups, analytics dashboard, and seamless Salla integration.</p>
-            <div class="portfolio-tags"><span class="portfolio-tag">PHP</span><span class="portfolio-tag">Custom MVC</span><span class="portfolio-tag">JavaScript</span><span class="portfolio-tag">CSS</span></div>
-            <a href="http://fomoo.net/" target="_blank" rel="noopener" class="portfolio-link">Visit Site <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </article>
-      </div>
-      <div class="col-md-6" data-aos="fade-up" data-aos-delay="80">
-        <article class="portfolio-card">
-          <div class="portfolio-img-wrap">
-            <img src="./assets/images/portfolio/laqta.webp" alt="Laqta.ai - AI Product Photography" loading="lazy" width="1000" height="630">
-          </div>
-          <div class="portfolio-body">
-            <h3>Laqta.ai</h3>
-            <p>An AI-powered product photography platform that generates professional product images and ready-to-publish ads for e-commerce stores. Features smart editing, pricing plans, and batch processing.</p>
-            <div class="portfolio-tags"><span class="portfolio-tag">PHP</span><span class="portfolio-tag">Custom MVC</span><span class="portfolio-tag">AI/ML</span><span class="portfolio-tag">Bootstrap 5</span></div>
-            <a href="https://laqta.ai/" target="_blank" rel="noopener" class="portfolio-link">Visit Site <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Testimonials</span>
-      <h2 class="section-title">Client Testimonials</h2>
-      <p class="section-subtitle">Real reviews from our Upwork clients. Every project delivered with dedication, every client treated like a partner.</p>
-    </div>
-    <div class="testimonial-slider-wrapper" data-aos="fade-up">
-      <div class="testimonial-viewport">
-      <div class="testimonial-track" id="testimonialTrack">
-
-        <!-- 1. Nadir Ali -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">CRUD REST API Development</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Laxman delivered good work on this PHP development project and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I enjoyed working with Laxman and will likely have additional jobs for him in the future."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">
-                <img loading="lazy" width="52" height="52" src="./assets/images/clients/nadir-ali.webp" alt="Nadir Ali">
-              </div>
-              <div class="testimonial-author-info">
-                <h6>Nadir Ali</h6>
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Saudi Arabia</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. Scott Jason - Watermarking -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">PHP Photo Watermarking Script</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Laxman did a great job creating a custom watermark script for my photo booth business."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">SJ</div>
-              <div class="testimonial-author-info">
-                <h6>Scott Jason</h6>
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Las Vegas, United States</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. Scott Jason - PHP Script -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">PHP Script Modification</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Laxman helped modify a current PHP script I have and did it effortlessly."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">SJ</div>
-              <div class="testimonial-author-info">
-                <h6>Scott Jason</h6>
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Las Vegas, United States</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Lance Carbinger -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">jQuery Ajax Project</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"He did everything I asked and did it quickly, if you need a project done quickly and done right Laxman is your guy :)"</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">LC</div>
-              <div class="testimonial-author-info">
-                <h6>Lance Carbinger</h6>
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Glendale, United States</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Tarik Gyanggyang -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">JavaScript & PHP Development</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Laxman is a great freelancer. He initially misunderstood the project, but he quickly fixed it. I'll definitely work with him again. Thank you!"</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">TG</div>
-              <div class="testimonial-author-info">
-                <h6>Tarik Gyanggyang</h6>
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Debrecen, Hungary</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Sylvester Leach -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">CodeIgniter Issue Fix</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Will use again."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">
-                <img loading="lazy" width="52" height="52" src="./assets/images/clients/sylvester-leach.jfif" alt="Sylvester Leach">
-              </div>
-              <div class="testimonial-author-info">
-                <h6>Sylvester Leach</h6>
-                <small>GGT Electronics</small>
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Ft Lauderdale, United States</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. Hrishi S - Delivering project -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">Full Stack CodeIgniter Development</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Laxman has helped us delivering our project quickly. He has skills required to deliver the project in Code Ignitor."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">HS</div>
-              <div class="testimonial-author-info">
-                <h6>Hrishi S</h6>
-
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 8. Hrishi S - Deadline -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">Custom Form Development</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Laxman delivered the expected functionality within the deadline. He also accommodated couple of change requests which were added later. Appreciate the effort he has put in to deliver this project on time."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">HS</div>
-              <div class="testimonial-author-info">
-                <h6>Hrishi S</h6>
-
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 9. Sabha Varadhan -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">PHP Booking System Fix</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Overall ok."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">
-                <img loading="lazy" width="52" height="52" src="./assets/images/clients/sabha-varadhan.jfif" alt="Sabha Varadhan">
-              </div>
-              <div class="testimonial-author-info">
-                <h6>Sabha Varadhan</h6>
-
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Chennai, India</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 10. Maheswaran S -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">CodeIgniter Migration</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Knowledgeable and friendly. Quick turn around time. Recommended."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">MS</div>
-              <div class="testimonial-author-info">
-                <h6>Maheswaran S</h6>
-
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Chennai, India</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 11. Hrishi S - APIs -->
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <i class="fas fa-quote-right quote-icon"></i>
-            <span class="project-label">PHP & MySQL API Development</span>
-            <div class="testimonial-stars">
-              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
-              <span class="rating-text">5.0</span>
-            </div>
-            <p class="review-text">"Laxman has helped us delivering the APIs. He has gone beyond his responsibilities to deliver the functional APIs."</p>
-            <div class="testimonial-author">
-              <div class="testimonial-author-avatar">HS</div>
-              <div class="testimonial-author-info">
-                <h6>Hrishi S</h6>
-
-                <div class="client-location"><i class="fas fa-map-marker-alt"></i> Mumbai, India</div>
-                <div class="upwork-badge"><i class="fas fa-check-circle"></i> Verified on Upwork</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="reviews-head">
+      <div class="section-head">
+        <h2 class="section-title">Clients say it best</h2>
+        <p class="section-subtitle">11 verified 5-star reviews from clients in India, the United States, Saudi Arabia and Hungary.</p>
+        <a href="https://www.upwork.com/freelancers/~01d01339398b9242cd" target="_blank" rel="noopener" class="btn btn-upwork"><i class="fab fa-upwork"></i> See all reviews on Upwork</a>
       </div>
       <div class="slider-controls">
-        <button class="slider-btn" id="prevBtn" type="button" aria-label="Previous testimonials"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn" id="prevBtn" type="button" aria-label="Previous reviews"><i class="fas fa-chevron-left"></i></button>
         <div class="slider-dots" id="sliderDots"></div>
-        <button class="slider-btn" id="nextBtn" type="button" aria-label="Next testimonials"><i class="fas fa-chevron-right"></i></button>
+        <button class="slider-btn" id="nextBtn" type="button" aria-label="Next reviews"><i class="fas fa-chevron-right"></i></button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section id="team" class="bg-soft">
-  <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">The people</span>
-      <h2 class="section-title">Our Team</h2>
-      <p class="section-subtitle">A small but powerful team that handles everything from design to deployment.</p>
-    </div>
-    <div class="row g-4 justify-content-center">
-      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="0">
-        <div class="team-card">
-          <div class="team-avatar" aria-hidden="true">LS</div>
-          <h3>Laxman Surve</h3>
-          <p class="role">Founder &amp; CEO</p>
+    <div class="testimonial-viewport">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Laxman delivered good work on this PHP development project and I enjoyed working with him. His communication was top-notch, he met all deadlines, and his skills were reasonably strong. I enjoyed working with Laxman and will likely have additional jobs for him in the future.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" ><img loading="lazy" width="46" height="46" src="./assets/images/clients/nadir-ali.webp" alt="Nadir Ali"></div>
+              <div class="testimonial-author-info"><strong>Nadir Ali</strong><span>Saudi Arabia</span><span>CRUD REST API Development</span></div>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="70">
-        <div class="team-card">
-          <div class="team-avatar" aria-hidden="true">SS</div>
-          <h3>Sadanand Surve</h3>
-          <p class="role">Co-Founder</p>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Laxman did a great job creating a custom watermark script for my photo booth business.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">SJ</div>
+              <div class="testimonial-author-info"><strong>Scott Jason</strong><span>Las Vegas, United States</span><span>PHP Photo Watermarking Script</span></div>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="140">
-        <div class="team-card">
-          <div class="team-avatar" aria-hidden="true">LS</div>
-          <h3>Laxmi Surve</h3>
-          <p class="role">HR</p>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Laxman helped modify a current PHP script I have and did it effortlessly.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">SJ</div>
+              <div class="testimonial-author-info"><strong>Scott Jason</strong><span>Las Vegas, United States</span><span>PHP Script Modification</span></div>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-      <div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="210">
-        <div class="team-card">
-          <div class="team-avatar" aria-hidden="true">RP</div>
-          <h3>Rohit Patil</h3>
-          <p class="role">Developer</p>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“He did everything I asked and did it quickly, if you need a project done quickly and done right Laxman is your guy :)”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">LC</div>
+              <div class="testimonial-author-info"><strong>Lance Carbinger</strong><span>Glendale, United States</span><span>jQuery Ajax Project</span></div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Laxman is a great freelancer. He initially misunderstood the project, but he quickly fixed it. I’ll definitely work with him again. Thank you!”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">TG</div>
+              <div class="testimonial-author-info"><strong>Tarik Gyanggyang</strong><span>Debrecen, Hungary</span><span>JavaScript &amp; PHP Development</span></div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Will use again.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" ><img loading="lazy" width="46" height="46" src="./assets/images/clients/sylvester-leach.jfif" alt="Sylvester Leach"></div>
+              <div class="testimonial-author-info"><strong>Sylvester Leach</strong><span>Ft Lauderdale, United States</span><span>CodeIgniter Issue Fix</span></div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Laxman has helped us delivering our project quickly. He has skills required to deliver the project in Code Ignitor.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">HS</div>
+              <div class="testimonial-author-info"><strong>Hrishi S</strong><span>Mumbai, India</span><span>Full Stack CodeIgniter Development</span></div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Laxman delivered the expected functionality within the deadline. He also accommodated couple of change requests which were added later. Appreciate the effort he has put in to deliver this project on time.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">HS</div>
+              <div class="testimonial-author-info"><strong>Hrishi S</strong><span>Mumbai, India</span><span>Custom Form Development</span></div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Overall ok.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" ><img loading="lazy" width="46" height="46" src="./assets/images/clients/sabha-varadhan.jfif" alt="Sabha Varadhan"></div>
+              <div class="testimonial-author-info"><strong>Sabha Varadhan</strong><span>Chennai, India</span><span>PHP Booking System Fix</span></div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Knowledgeable and friendly. Quick turn around time. Recommended.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">MS</div>
+              <div class="testimonial-author-info"><strong>Maheswaran S</strong><span>Chennai, India</span><span>CodeIgniter Migration</span></div>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="testimonial-slide">
+          <figure class="testimonial-card m-0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+            <blockquote class="review-text">“Laxman has helped us delivering the APIs. He has gone beyond his responsibilities to deliver the functional APIs.”</blockquote>
+            <figcaption class="testimonial-author">
+              <div class="testimonial-author-avatar" aria-hidden="true">HS</div>
+              <div class="testimonial-author-info"><strong>Hrishi S</strong><span>Mumbai, India</span><span>PHP &amp; MySQL API Development</span></div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -726,75 +418,45 @@
 </section>
 
 <!-- CTA BANNER -->
-<section class="cta-section" style="padding:96px 0 0">
-  <div class="container" data-aos="fade-up">
+<section class="cta-section">
+  <div class="container">
     <div class="cta-box">
-      <h2>Ready to Start Your Project?</h2>
-      <p>Let's discuss your idea and turn it into a powerful digital solution.</p>
-      <a href="#contact" class="btn btn-cta btn-lg">Get a Free Consultation</a>
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you need and get a quote within 24 hours on working days.</p>
+      <div class="cta-actions"><a href="#contact" class="btn btn-white btn-lg" data-quote>Get a free quote</a><a href="https://www.upwork.com/freelancers/~01d01339398b9242cd" target="_blank" rel="noopener" class="btn btn-outline-white btn-lg"><i class="fab fa-upwork"></i> Hire us on Upwork</a></div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
+<section id="contact" class="bg-soft">
   <div class="container">
-    <div class="section-head">
-      <span class="eyebrow">Contact</span>
-      <h2 class="section-title">Get In Touch</h2>
-      <p class="section-subtitle">Have a project in mind? We'd love to hear from you. Reach out and let's discuss how we can help.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-lg-5" data-aos="fade-right">
-        <div class="contact-info-card">
-          <h3>Contact details</h3>
-          <p class="intro">We usually reply within 24 hours on working days.</p>
-          <div class="contact-info-item">
-            <div class="icon"><i class="fas fa-phone-alt"></i></div>
-            <div><h6>Phone</h6><p><a href="tel:+917083031531">+91 7083031531</a></p></div>
-          </div>
-          <div class="contact-info-item">
-            <div class="icon"><i class="fas fa-envelope"></i></div>
-            <div><h6>Email</h6><p><a href="mailto:shreejasoft@gmail.com">shreejasoft@gmail.com</a></p></div>
-          </div>
-          <div class="contact-info-item">
-            <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
-            <div><h6>Location</h6><p>India (Serving Clients Globally)</p></div>
-          </div>
-          <div class="contact-info-item">
-            <div class="icon"><i class="fas fa-clock"></i></div>
-            <div><h6>Working Hours</h6><p>Mon - Sat: 9:00 AM - 7:00 PM IST</p></div>
-          </div>
-          <div class="social-links">
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          </div>
-        </div>
+    <div class="contact-grid">
+      <div>
+        <h2>Contact us</h2>
+        <p class="intro">Questions, or just want to say hello? Write to us and we will reply within 24 hours on working days.</p>
+        <ul class="contact-list">
+          <li><i class="fas fa-phone-alt"></i><div><small>Phone</small><a href="tel:+917083031531">+91 7083031531</a></div></li>
+          <li><i class="fas fa-envelope"></i><div><small>Email</small><a href="mailto:shreejasoft@gmail.com">shreejasoft@gmail.com</a></div></li>
+          <li><i class="fab fa-whatsapp"></i><div><small>WhatsApp</small><a href="https://wa.me/917083031531" target="_blank" rel="noopener">Chat with us</a></div></li>
+          <li><i class="fab fa-upwork"></i><div><small>Upwork</small><a href="https://www.upwork.com/freelancers/~01d01339398b9242cd" target="_blank" rel="noopener">Hire us on Upwork</a></div></li>
+          <li><i class="fas fa-clock"></i><div><small>Working hours</small><span class="v">Mon–Sat, 9:00 AM–7:00 PM IST</span></div></li>
+        </ul>
       </div>
-      <div class="col-lg-7" data-aos="fade-left">
-        <div class="contact-form-card">
-          <h3>Send us a message</h3>
-          <p class="intro">Fill in the form and we will get back to you shortly.</p>
-          <!-- Set data-endpoint to your form service / API URL to receive messages (see README) -->
-          <form id="contactForm" data-endpoint="">
-            <div class="row g-3">
-              <div class="col-md-6"><input type="text" class="form-control" id="cfName" name="name" placeholder="Your Name" aria-label="Your name" required></div>
-              <div class="col-md-6"><input type="email" class="form-control" name="email" placeholder="Your Email" aria-label="Your email" required></div>
-              <div class="col-md-6"><input type="tel" class="form-control" id="cfPhone" name="phone" placeholder="Phone Number" aria-label="Phone number"></div>
-              <div class="col-md-6">
-                <select class="form-select" id="cfService" name="service" aria-label="Select service">
-                  <option value="" disabled selected>Select Service</option><option>Web Development</option><option>Mobile App Development</option><option>Custom Software</option><option>UI/UX Design</option><option>Cloud Solutions</option><option>E-Commerce Solutions</option><option>API Development</option><option>Maintenance &amp; Support</option><option>Other</option>
-                </select>
-              </div>
-              <div class="col-12"><input type="text" class="form-control" name="subject" placeholder="Project Subject" aria-label="Project subject"></div>
-              <div class="col-12"><textarea class="form-control" name="message" rows="5" placeholder="Tell us about your project..." aria-label="Your message" required></textarea></div>
-              <div class="col-12"><button type="submit" class="btn btn-cta btn-lg w-100">Send Message <i class="fas fa-paper-plane ms-1"></i></button></div>
-            </div>
-            <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-          </form>
-        </div>
+      <div class="contact-form-card">
+        <h3>Send us a message</h3>
+        <p class="intro">We will get back to you shortly.</p>
+        <form id="contactForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6"><input type="text" class="form-control" id="cfName" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required></div>
+            <div class="col-md-6"><input type="email" class="form-control" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required></div>
+            <div class="col-12"><textarea class="form-control" name="message" rows="5" placeholder="How can we help?" aria-label="Your message" required></textarea></div>
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="col-12"><button type="submit" class="btn btn-cta btn-lg w-100">Send message</button></div>
+          </div>
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+        <p class="form-note">Need a price for a project? <button type="button" data-quote>Get a quote instead</button></p>
       </div>
     </div>
   </div>
@@ -805,53 +467,37 @@
 <footer class="site-footer">
   <div class="container">
     <div class="row g-4">
-      <div class="col-lg-4">
+      <div class="col-lg-5">
         <img src="./assets/images/brand/shreeja-soft-logo-white.svg" alt="Shreeja Soft" class="footer-logo" width="215" height="46">
-        <p class="footer-desc">We are a passionate team of developers and designers building digital solutions that empower businesses worldwide. Your success is our mission.</p>
-        <div class="social-links">
-          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
+        <p class="footer-desc">Websites, mobile apps and custom software for businesses worldwide.</p>
       </div>
       <div class="col-6 col-lg-2 offset-lg-1">
-        <h2 class="footer-heading h6">Quick Links</h2>
+        <h2 class="footer-heading h6">Explore</h2>
         <ul class="footer-links">
-          <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
-          <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
-          <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
-          <li><a href="#portfolio"><i class="fas fa-chevron-right"></i> Portfolio</a></li>
-          <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
       <div class="col-6 col-lg-2">
-        <h2 class="footer-heading h6">Our Services</h2>
+        <h2 class="footer-heading h6">Company</h2>
         <ul class="footer-links">
-          <li><a href="#services"><i class="fas fa-chevron-right"></i> Web Development</a></li>
-          <li><a href="#services"><i class="fas fa-chevron-right"></i> Mobile Apps</a></li>
-          <li><a href="#services"><i class="fas fa-chevron-right"></i> Custom Software</a></li>
-          <li><a href="#services"><i class="fas fa-chevron-right"></i> UI/UX Design</a></li>
-          <li><a href="#services"><i class="fas fa-chevron-right"></i> Cloud Solutions</a></li>
+          <li><a href="./faq.html">FAQs</a></li>
+          <li><a href="./privacy.html">Privacy Policy</a></li>
+          <li><a href="./terms.html">Terms &amp; Conditions</a></li>
         </ul>
       </div>
-      <div class="col-lg-3">
-        <h2 class="footer-heading h6">Contact Info</h2>
+      <div class="col-lg-2">
+        <h2 class="footer-heading h6">Talk to us</h2>
         <ul class="footer-links">
-          <li><a href="tel:+917083031531"><i class="fas fa-phone-alt"></i> +91 7083031531</a></li>
-          <li><a href="mailto:shreejasoft@gmail.com"><i class="fas fa-envelope"></i> shreejasoft@gmail.com</a></li>
-          <li><span><i class="fas fa-map-marker-alt"></i> India</span></li>
+          <li><a href="tel:+917083031531">+91 7083031531</a></li>
+          <li><a href="mailto:shreejasoft@gmail.com">shreejasoft@gmail.com</a></li>
+          <li><a href="https://www.upwork.com/freelancers/~01d01339398b9242cd" target="_blank" rel="noopener"><i class="fab fa-upwork"></i> Upwork profile</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Shreeja Software Solutions. All Rights Reserved.</span>
-      <div class="footer-legal-links">
-        <a href="./terms.html">Terms &amp; Conditions</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./faq.html">FAQs</a>
-      </div>
-    </div>
+    <div class="footer-bottom">&copy; 2026 Shreeja Software Solutions. All rights reserved.</div>
   </div>
 </footer>
 
@@ -866,7 +512,6 @@
 </button>
 
 <script src="./assets/js/bootstrap.bundle.min.js"></script>
-<script src="./assets/js/aos.js"></script>
 <script src="./assets/js/main.js"></script>
 </body>
 </html>
