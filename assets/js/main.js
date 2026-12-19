@@ -1,4 +1,4 @@
-/* Shreeja Soft - site scripts (only Bootstrap is needed) */
+/* Shreeja Soft - site scripts (vanilla JS, no libraries) */
 (function () {
   'use strict';
 
@@ -15,65 +15,120 @@
     whatsapp: '917083031531'
   };
 
-  var $ = function (s, c) { return (c || document).querySelector(s); };
-  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var d = document, de = d.documentElement;
+  var $ = function (s, c) { return (c || d).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Navbar + back-to-top ---------- */
-  var nav = $('#mainNav'), toTop = $('#backToTop');
+  /* ---------- Navigation: style on scroll, mobile menu, active link ---------- */
+  var nav = $('#mainNav'), toTop = $('#toTop'), bar = $('#scrollProgress');
+  var hasHero = !!$('.hero, .page-hero');
+  var ticking = false;
   function onScroll() {
-    var y = window.scrollY || window.pageYOffset;
-    if (nav) nav.classList.toggle('scrolled', y > 10);
-    if (toTop) toTop.classList.toggle('show', y > 500);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-
-  /* ---------- Close mobile menu after tapping a link ---------- */
-  var navCollapse = $('#nav');
-  $$('#nav .nav-link, #nav .nav-cta').forEach(function (a) {
-    a.addEventListener('click', function () {
-      if (navCollapse && navCollapse.classList.contains('show') && window.bootstrap) {
-        bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY || 0;
+      if (nav) {
+        var past = y > 24 || !hasHero;
+        nav.classList.toggle('scrolled', past);
+        nav.classList.toggle('top', !past);
       }
+      if (toTop) toTop.classList.toggle('show', y > 600);
+      if (bar) { var max = de.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')'; }
+      ticking = false;
     });
-  });
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function () { scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
 
-  /* ---------- Highlight current section in the menu (home page) ---------- */
-  var links = $$('#nav .nav-link[href^="#"]');
-  if (links.length && 'IntersectionObserver' in window) {
+  var toggle = $('#navToggle'), links = $('#navLinks');
+  function setMenu(open) {
+    if (!nav || !toggle) return;
+    nav.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  if (toggle) {
+    toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('nav-open')); });
+    $$('a', links).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('nav-open')) { setMenu(false); toggle.focus(); } });
+  }
+
+  var spyLinks = $$('#navLinks a[href^="#"]:not(.btn)');
+  if (spyLinks.length && 'IntersectionObserver' in window) {
     var map = {};
-    links.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting && map[e.target.id]) {
-          links.forEach(function (l) { l.classList.remove('active'); });
-          map[e.target.id].classList.add('active');
-        }
+    spyLinks.forEach(function (l) { map[l.getAttribute('href').slice(1)] = l; });
+    // sections that belong to a menu item, so the link stays lit through them
+    var alias = { 'why-us': 'process', 'faq': 'reviews' };
+    var spy = new IntersectionObserver(function (en) {
+      en.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = alias[e.target.id] || e.target.id;
+        spyLinks.forEach(function (l) { l.classList.remove('active'); l.removeAttribute('aria-current'); });
+        if (map[id]) { map[id].classList.add('active'); map[id].setAttribute('aria-current', 'true'); }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+    $$('section[id], header[id]').forEach(function (s) { spy.observe(s); });
   }
 
-  /* ---------- Stat counters ---------- */
-  var statsEl = $('.stats-row');
-  function runCounters() {
-    $$('.stat-number').forEach(function (el) {
-      var target = parseInt(el.getAttribute('data-count'), 10) || 0, start = null, dur = 1200;
-      function step(ts) {
-        if (!start) start = ts;
-        var p = Math.min((ts - start) / dur, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + '+';
-        if (p < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    });
-  }
-  if (statsEl && 'IntersectionObserver' in window) {
+  /* ---------- Animated counters (text is already correct without JS) ---------- */
+  var stats = $$('.stat-n');
+  if (stats.length && 'IntersectionObserver' in window && !calm) {
     var so = new IntersectionObserver(function (en) {
-      if (en[0].isIntersecting) { runCounters(); so.disconnect(); }
-    }, { threshold: 0.4 });
-    so.observe(statsEl);
+      if (!en[0].isIntersecting) return;
+      so.disconnect();
+      stats.forEach(function (el) {
+        var target = +el.getAttribute('data-count') || 0, suf = el.getAttribute('data-suffix') || '', t0 = null, dur = 1400;
+        (function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / dur, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+          if (p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, { threshold: .5 });
+    so.observe($('.stats'));
+  }
+
+  /* ---------- Scroll reveal (content stays visible without JS or when motion is reduced) ---------- */
+  if ('IntersectionObserver' in window && !calm) {
+    de.classList.add('js');
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    $$('.rv').forEach(function (el) {
+      var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.style.setProperty('--d', (Math.min(i, 5) * 0.07) + 's');
+      io.observe(el);
+    });
+    setTimeout(function () { $$('.rv:not(.in)').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 2000);
+  }
+
+  /* ---------- Hero parallax (mouse only) ---------- */
+  var bp = $('#bp');
+  if (bp && !calm && matchMedia('(hover:hover)').matches) {
+    var layers = $$('[data-depth]', bp);
+    bp.addEventListener('mousemove', function (e) {
+      var r = bp.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      layers.forEach(function (l) { var k = +l.dataset.depth; l.style.translate = (x * k * -1) + 'px ' + (y * k * -1) + 'px'; });
+    });
+    bp.addEventListener('mouseleave', function () { layers.forEach(function (l) { l.style.translate = ''; }); });
+  }
+
+  /* ---------- Reviews rail ---------- */
+  var rail = $('#rail'), prev = $('#prevBtn'), next = $('#nextBtn');
+  if (rail && prev && next) {
+    var step = function () { var c = $('.review', rail); return c ? c.getBoundingClientRect().width + 16 : 320; };
+    var sync = function () {
+      prev.disabled = rail.scrollLeft < 8;
+      next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
+    };
+    prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: calm ? 'auto' : 'smooth' }); });
+    next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: calm ? 'auto' : 'smooth' }); });
+    rail.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
   }
 
   /* ---------- Helpers shared by both forms ---------- */
@@ -82,13 +137,12 @@
       .then(function (r) { if (!r.ok) throw new Error('bad status'); });
   }
   function mailFallback(subject, lines) {
-    window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(lines.join('\n'));
+    location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ==========================================================
-     CONTACT FORM  (simple: name, email, message)
+     CONTACT FORM (name, email, message)
      ========================================================== */
   var form = $('#contactForm');
   if (form) {
@@ -101,29 +155,29 @@
       if (data.get('website')) return;                       // spam trap
       data.append('form_type', 'contact');
       data.append('page', location.href);
-      var btn = form.querySelector('button[type="submit"]'), original = btn.innerHTML;
-
+      var btn = form.querySelector('button[type="submit"]'), original = btn.textContent;
       if (CONFIG.contactEndpoint) {
         btn.disabled = true; btn.textContent = 'Sending...';
         send(CONFIG.contactEndpoint, data)
-          .then(function () { form.reset(); say('Thank you! We will reply within 24 hours on working days.', true); })
-          .catch(function () { say('Something went wrong. Please email ' + CONFIG.email + ' or message us on WhatsApp.', false); })
-          .then(function () { btn.disabled = false; btn.innerHTML = original; });
+          .then(function () { form.reset(); say('Thank you. We will reply within 24 hours on working days.', true); })
+          .catch(function () { say('Your message was not sent. Please email ' + CONFIG.email + ' or message us on WhatsApp.', false); })
+          .then(function () { btn.disabled = false; btn.textContent = original; });
       } else {
         mailFallback('Message from ' + data.get('name'), ['Name: ' + data.get('name'), 'Email: ' + data.get('email'), '', data.get('message')]);
-        say('Opening your email app... if nothing opens, write to ' + CONFIG.email + '.', true);
+        say('Your email app should open with your message ready. Press send to finish, or write to ' + CONFIG.email + '.', true);
       }
     });
   }
 
   /* ==========================================================
-     GET A QUOTE POPUP  (3 steps: need -> budget/time -> details)
-     Built here once, so it works on every page. Any element with
-     the data-quote attribute opens it. data-service="..." pre-selects a service.
+     GET A QUOTE POPUP (3 steps: need > budget and timing > details)
+     Any element with data-quote opens it; data-service pre-selects a service.
      ========================================================== */
-  var SERVICES = ['Web Development', 'Mobile App', 'Custom Software', 'UI/UX Design', 'E-Commerce', 'Cloud & API', 'Maintenance & Support', 'Not sure yet'];
+  var SERVICES = ['Website or web app', 'Online store', 'Mobile app', 'Custom software', 'APIs & integrations', 'Chrome extension', 'UI/UX design', 'AI / ML', 'Maintenance & support', 'Not sure yet'];
   var BUDGETS  = ['Under $1,000', '$1,000–$5,000', '$5,000–$15,000', '$15,000+', 'Not sure yet'];
   var TIMES    = ['As soon as possible', '1–3 months', '3+ months', 'Just exploring'];
+  var X = '<svg class="ico" aria-hidden="true"><use href="./assets/images/icons.svg#i-xmark"/></svg>';
+  var CHECK = '<svg class="ico" aria-hidden="true"><use href="./assets/images/icons.svg#i-check"/></svg>';
 
   function pills(type, name, list) {
     return list.map(function (v) {
@@ -131,73 +185,69 @@
     }).join('');
   }
 
-  var dlg = document.createElement('dialog');
+  var dlg = d.createElement('dialog');
   dlg.className = 'quote-dialog';
   dlg.setAttribute('aria-labelledby', 'qTitle');
   dlg.innerHTML =
-    '<div class="q-top"><div><h2 id="qTitle">Get a free quote</h2><p>Answer 3 quick steps. It takes about a minute.</p></div>' +
-    '<button type="button" class="q-close" aria-label="Close"><i class="fas fa-xmark"></i></button></div>' +
+    '<div class="q-top"><div><h2 id="qTitle">Get a free quote</h2><p>Three quick steps. It takes about a minute.</p></div>' +
+    '<button type="button" class="q-close" aria-label="Close">' + X + '</button></div>' +
     '<div class="q-progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>' +
     '<form class="q-form" novalidate>' +
       '<div class="q-body">' +
         '<div class="q-step show" data-step="1" tabindex="-1">' +
           '<h3>What do you need?</h3><p class="hint">Choose one or more.</p>' +
           '<div class="pills">' + pills('checkbox', 'services', SERVICES) + '</div>' +
-          '<div class="group-label">Anything else we should know? <span style="font-weight:500;color:var(--muted)">(optional)</span></div>' +
-          '<textarea class="form-control" name="details" rows="3" placeholder="A few words about your idea or website link"></textarea>' +
+          '<label class="group-label" for="qDetails">Anything else we should know? <span class="opt">(optional)</span></label>' +
+          '<textarea class="input" id="qDetails" name="details" rows="3" placeholder="A few words about your idea, or a link to your current website"></textarea>' +
         '</div>' +
         '<div class="q-step" data-step="2" tabindex="-1">' +
           '<h3>Budget and timing</h3><p class="hint">A rough idea is enough. You can skip this step.</p>' +
-          '<div class="group-label">Budget</div><div class="pills">' + pills('radio', 'budget', BUDGETS) + '</div>' +
-          '<div class="group-label">When do you want to start?</div><div class="pills">' + pills('radio', 'timeline', TIMES) + '</div>' +
+          '<div class="group-label" id="lbBudget">Budget</div><div class="pills" role="group" aria-labelledby="lbBudget">' + pills('radio', 'budget', BUDGETS) + '</div>' +
+          '<div class="group-label" id="lbTime">When do you want to start?</div><div class="pills" role="group" aria-labelledby="lbTime">' + pills('radio', 'timeline', TIMES) + '</div>' +
         '</div>' +
         '<div class="q-step" data-step="3" tabindex="-1">' +
           '<h3>Where should we send the quote?</h3><p class="hint">We reply within 24 hours on working days.</p>' +
-          '<div class="row g-3">' +
-            '<div class="col-sm-6"><label class="form-label" for="qName">Name</label><input class="form-control" id="qName" name="name" type="text" autocomplete="name" required></div>' +
-            '<div class="col-sm-6"><label class="form-label" for="qEmail">Email</label><input class="form-control" id="qEmail" name="email" type="email" autocomplete="email" required></div>' +
-            '<div class="col-sm-6"><label class="form-label" for="qPhone">Phone / WhatsApp <span style="font-weight:500;color:var(--muted)">(optional)</span></label><input class="form-control" id="qPhone" name="phone" type="tel" autocomplete="tel"></div>' +
-            '<div class="col-sm-6"><label class="form-label" for="qCompany">Company <span style="font-weight:500;color:var(--muted)">(optional)</span></label><input class="form-control" id="qCompany" name="company" type="text" autocomplete="organization"></div>' +
-            '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<div class="field-row">' +
+            '<div class="field"><label for="qName">Name</label><input class="input" id="qName" name="name" type="text" autocomplete="name" required></div>' +
+            '<div class="field"><label for="qEmail">Email</label><input class="input" id="qEmail" name="email" type="email" autocomplete="email" required></div>' +
+            '<div class="field"><label for="qPhone">Phone or WhatsApp <span class="opt">(optional)</span></label><input class="input" id="qPhone" name="phone" type="tel" autocomplete="tel"></div>' +
+            '<div class="field"><label for="qCompany">Company <span class="opt">(optional)</span></label><input class="input" id="qCompany" name="company" type="text" autocomplete="organization"></div>' +
           '</div>' +
+          '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
           '<p class="q-privacy">We only use your details to reply about your project. See our <a href="./privacy.html">Privacy Policy</a>.</p>' +
         '</div>' +
         '<p class="q-msg" role="alert"></p>' +
       '</div>' +
-      '<div class="q-foot"><button type="button" class="btn-back" hidden>Back</button><button type="submit" class="btn btn-cta ms-auto">Next</button></div>' +
+      '<div class="q-foot"><button type="button" class="btn-back" hidden>Back</button><button type="submit" class="btn btn-primary ms-auto">Next</button></div>' +
     '</form>' +
-    '<div class="q-done" role="status"><div class="tick"><i class="fas fa-check"></i></div><h3>Thank you<span class="who"></span>!</h3>' +
-      '<p>We got your request and will send your quote within 24 hours on working days.</p>' +
-      '<div class="acts"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/' + CONFIG.whatsapp + '">Chat on WhatsApp</a><button type="button" class="btn btn-cta q-close-2">Close</button></div></div>';
-  document.body.appendChild(dlg);
+    '<div class="q-done" role="status"><div class="tick">' + CHECK + '</div><h3 class="q-done-title"></h3><p class="q-done-text"></p>' +
+      '<div class="acts"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/' + CONFIG.whatsapp + '">Chat on WhatsApp</a><button type="button" class="btn btn-primary q-close-2">Close</button></div></div>';
+  d.body.appendChild(dlg);
 
   var qForm = $('.q-form', dlg), qMsg = $('.q-msg', dlg), qNext = $('button[type=submit]', qForm), qBack = $('.btn-back', dlg);
-  var steps = $$('.q-step', dlg), bars = $$('.q-progress i', dlg), cur = 1, TOTAL = 3;
+  var steps = $$('.q-step', dlg), bars = $$('.q-progress i', dlg), cur = 1, TOTAL = 3, opener = null;
 
   function showStep(n) {
     cur = n;
     steps.forEach(function (s) { s.classList.toggle('show', +s.dataset.step === n); });
     bars.forEach(function (b, i) { b.classList.toggle('on', i < n); });
     qBack.hidden = n === 1;
-    qNext.textContent = n === TOTAL ? 'Get my quote' : (n === 2 ? 'Next' : 'Next');
+    qNext.textContent = n === TOTAL ? 'Get my quote' : 'Next';
     qMsg.textContent = '';
     var s = steps[n - 1]; if (s) s.focus({ preventScroll: true });
     $('.q-body', dlg).scrollTop = 0;
   }
-
   function openQuote(service) {
     $('.q-done', dlg).classList.remove('show');
     qForm.style.display = ''; $('.q-progress', dlg).style.display = ''; $('.q-top p', dlg).style.display = '';
     qForm.reset();
-    if (service) {
-      $$('input[name="services"]', dlg).forEach(function (i) { i.checked = (i.value === service); });
-    }
-    if (!dlg.open) { dlg.showModal(); document.documentElement.classList.add('modal-open'); }
+    if (service) $$('input[name="services"]', dlg).forEach(function (i) { i.checked = (i.value === service); });
+    if (!dlg.open) { dlg.showModal(); de.classList.add('modal-open'); }
     showStep(1);
   }
   function closeQuote() { if (dlg.open) dlg.close(); }
-  dlg.addEventListener('close', function () { document.documentElement.classList.remove('modal-open'); });
-  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeQuote(); });   // click outside
+  dlg.addEventListener('close', function () { de.classList.remove('modal-open'); if (opener && opener.focus) opener.focus(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeQuote(); });
   $$('.q-close, .q-close-2', dlg).forEach(function (b) { b.addEventListener('click', closeQuote); });
   qBack.addEventListener('click', function () { if (cur > 1) showStep(cur - 1); });
 
@@ -209,10 +259,9 @@
     }
     if (cur === 2) return showStep(3);
 
-    // step 3: validate + send
     var name = $('#qName'), email = $('#qEmail');
     if (!name.value.trim()) { qMsg.textContent = 'Please enter your name.'; name.focus(); return; }
-    if (!email.checkValidity() || !email.value.trim()) { qMsg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    if (!email.value.trim() || !email.checkValidity()) { qMsg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
 
     var data = new FormData(qForm);
     if (data.get('website')) return;                         // spam trap
@@ -221,16 +270,20 @@
     data.append('form_type', 'quote');
     data.append('page', location.href);
 
-    function done() {
-      $('.who', dlg).textContent = ', ' + name.value.trim().split(' ')[0];
+    function done(sent) {
+      var first = name.value.trim().split(' ')[0];
+      $('.q-done-title', dlg).textContent = sent ? 'Thank you, ' + first : 'One more step, ' + first;
+      $('.q-done-text', dlg).textContent = sent
+        ? 'We have your request and will send your quote within 24 hours on working days.'
+        : 'Your email app should now be open with your request ready. Press send to finish. If nothing opened, write to ' + CONFIG.email + ' or message us on WhatsApp.';
       qForm.style.display = 'none'; $('.q-progress', dlg).style.display = 'none'; $('.q-top p', dlg).style.display = 'none';
       $('.q-done', dlg).classList.add('show');
     }
     if (CONFIG.quoteEndpoint) {
       qNext.disabled = true; qNext.textContent = 'Sending...';
       send(CONFIG.quoteEndpoint, data)
-        .then(done)
-        .catch(function () { qMsg.textContent = 'Something went wrong. Please try again, or email ' + CONFIG.email + '.'; })
+        .then(function () { done(true); })
+        .catch(function () { qMsg.textContent = 'Your request was not sent. Please try again, or email ' + CONFIG.email + '.'; })
         .then(function () { qNext.disabled = false; if (cur === TOTAL) qNext.textContent = 'Get my quote'; });
     } else {
       mailFallback('Quote request from ' + name.value.trim(), [
@@ -239,150 +292,16 @@
         'Services: ' + services, 'Budget: ' + (data.get('budget') || '-'), 'Timeline: ' + (data.get('timeline') || '-'),
         '', 'Details: ' + (data.get('details') || '-')
       ]);
-      done();
+      done(false);
     }
   });
 
-  // anything with data-quote opens the popup (without JS it just scrolls to #contact)
-  document.addEventListener('click', function (e) {
+  // anything with data-quote opens the popup (without JS it simply scrolls to the contact section)
+  d.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-quote]') : null;
     if (!t) return;
     e.preventDefault();
+    opener = t;
     openQuote(t.getAttribute('data-service'));
   });
-
-  /* ---------- Reviews slider ---------- */
-  var track = $('#testimonialTrack');
-  if (track) {
-    var slides = $$('.testimonial-slide', track);
-    var dotsBox = $('#sliderDots'), page = 0, timer = null;
-    var perView = function () { return window.innerWidth <= 767 ? 1 : 2; };
-    var pages = function () { return Math.ceil(slides.length / perView()); };
-
-    function buildDots() {
-      dotsBox.innerHTML = '';
-      for (var i = 0; i < pages(); i++) {
-        var d = document.createElement('button');
-        d.type = 'button'; d.className = 'slider-dot';
-        d.setAttribute('aria-label', 'Go to reviews ' + (i + 1));
-        (function (n) { d.addEventListener('click', function () { go(n); }); })(i);
-        dotsBox.appendChild(d);
-      }
-    }
-    function render() {
-      var pv = perView();
-      var idx = Math.min(page * pv, slides.length - pv);   // last page always full
-      track.style.transform = 'translateX(-' + (idx * (100 / pv)) + '%)';
-      $$('.slider-dot', dotsBox).forEach(function (d, i) { d.classList.toggle('active', i === page); });
-    }
-    function go(n) { var t = pages(); page = ((n % t) + t) % t; render(); restart(); }
-    function start() { timer = setInterval(function () { go(page + 1); }, 7000); }
-    function stop() { clearInterval(timer); }
-    function restart() { stop(); start(); }
-
-    $('#prevBtn').addEventListener('click', function () { go(page - 1); });
-    $('#nextBtn').addEventListener('click', function () { go(page + 1); });
-    track.addEventListener('mouseenter', stop);
-    track.addEventListener('mouseleave', start);
-
-    var tx = 0;
-    track.addEventListener('touchstart', function (e) { tx = e.changedTouches[0].screenX; stop(); }, { passive: true });
-    track.addEventListener('touchend', function (e) {
-      var diff = tx - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 50) go(page + (diff > 0 ? 1 : -1)); else start();
-    }, { passive: true });
-
-    var rt;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { page = 0; buildDots(); render(); }, 150); });
-    buildDots(); render(); start();
-  }
-
-  /* ---------- FAQ accordion ---------- */
-  $$('.faq-question').forEach(function (q) {
-    q.addEventListener('click', function () {
-      var item = q.parentElement, was = item.classList.contains('active');
-      $$('.faq-item.active').forEach(function (i) {
-        i.classList.remove('active');
-        $('.faq-answer', i).style.maxHeight = null;
-        $('.faq-question', i).setAttribute('aria-expanded', 'false');
-      });
-      if (!was) {
-        item.classList.add('active');
-        var a = $('.faq-answer', item);
-        a.style.maxHeight = a.scrollHeight + 'px';
-        q.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-})();
-
-/* ==========================================================
-   v4 - animation layer (progress bar, reveal, rotator, tilt)
-   ========================================================== */
-(function () {
-  var d = document, de = d.documentElement, $ = function (s) { return d.querySelector(s); };
-  var $$ = function (s) { return Array.prototype.slice.call(d.querySelectorAll(s)); };
-  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // scroll progress bar
-  var bar = $('#scrollProgress');
-  if (bar) {
-    var tick = false;
-    addEventListener('scroll', function () {
-      if (tick) return; tick = true;
-      requestAnimationFrame(function () {
-        var max = de.scrollHeight - innerHeight;
-        bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')'; tick = false;
-      });
-    }, { passive: true });
-  }
-
-  // rotating headline word
-  var rot = $('#rotator');
-  if (rot && !calm) {
-    var words = ['grow', 'scale', 'sell more', 'run smoothly'], i = 0;
-    setInterval(function () {
-      rot.classList.add('out');
-      setTimeout(function () { i = (i + 1) % words.length; rot.textContent = words[i]; rot.classList.remove('out'); }, 350);
-    }, 2600);
-  }
-
-  // scroll reveal (content stays visible if JS or IntersectionObserver is missing)
-  if ('IntersectionObserver' in window && !calm) {
-    de.classList.add('js');
-    var sel = '.section-head,.reviews-head,.service,.service-cta,.work-card,.why-grid>div,.why-points li,.steps li,.testimonial-viewport,.cta-box,.contact-grid>*,.stat-item';
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-    $$(sel).forEach(function (el, n) {
-      var sib = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.classList.add('rv'); el.style.setProperty('--d', (Math.min(sib, 6) * 0.08) + 's'); io.observe(el);
-    });
-    // safety net: never leave anything hidden
-    setTimeout(function () { $$('.rv:not(.in)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < innerHeight) el.classList.add('in'); }); }, 2500);
-  }
-
-  // hero parallax (mouse)
-  var hv = $('#hv');
-  if (hv && !calm && matchMedia('(hover:hover)').matches) {
-    var layers = $$('#hv [data-depth]');
-    hv.addEventListener('mousemove', function (e) {
-      var r = hv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      layers.forEach(function (l) { var k = +l.dataset.depth; l.style.transform = 'translate(' + (x * k * -1) + 'px,' + (y * k * -1) + 'px)'; });
-    });
-    hv.addEventListener('mouseleave', function () { layers.forEach(function (l) { l.style.transform = ''; }); });
-  }
-
-  // gentle 3D tilt on cards
-  if (!calm && matchMedia('(hover:hover)').matches) {
-    $$('.service,.testimonial-card,.country').forEach(function (c) {
-      c.addEventListener('mousemove', function (e) {
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.transform = 'perspective(800px) rotateX(' + (-y * 5) + 'deg) rotateY(' + (x * 6) + 'deg) translateY(-4px)';
-      });
-      c.addEventListener('mouseleave', function () { c.style.transform = ''; });
-    });
-  }
 })();
