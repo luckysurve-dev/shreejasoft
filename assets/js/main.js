@@ -11,7 +11,7 @@
   var CONFIG = {
     quoteEndpoint:   '',   // "Get a quote" popup  -> e.g. 'https://formspree.io/f/xxxx'
     contactEndpoint: '',   // contact form         -> can be the same URL or a different one
-    email:    'shreejasoft@gmail.com',
+    email:    'shreejasoftwaresolutions@gmail.com',
     whatsapp: '917083031531'
   };
 

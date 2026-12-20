@@ -449,3 +449,19 @@ textarea.input{min-height:130px;resize:vertical}
   .marquee ul[aria-hidden]{display:none}
   .marquee ul{flex-wrap:wrap}
 }
+
+/* ---------- About + slogan ---------- */
+.slogan-tag{display:inline-block;margin-bottom:var(--s4);padding:.35rem .85rem;border-radius:999px;background:rgba(13,179,195,.12);color:#07727E;font-size:var(--fs-sm);font-weight:700;letter-spacing:.01em}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.about .intro{margin:var(--s4) 0 var(--s4);font-size:var(--fs-lg);color:var(--text)}
+.about p+p{margin-top:var(--s4);color:var(--muted)}
+.slogan-card{position:relative;margin:0;padding:clamp(1.5rem,3vw,2.25rem);border-radius:var(--r-lg);color:#fff;background:linear-gradient(135deg,var(--blue),#0E2F77 60%,var(--ink));overflow:hidden}
+.slogan-card .ico{font-size:1.2rem;color:var(--teal,#0DB3C3);margin-bottom:var(--s3)}
+.slogan-card blockquote{margin:0;font-size:clamp(1.35rem,1rem + 1.2vw,1.9rem);font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.slogan-card figcaption{margin-top:var(--s4);font-size:var(--fs-sm);color:#DCE7FA}
+.about-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+.about-facts li{padding:var(--s3);border:1px solid var(--line);border-radius:var(--r-md);font-size:var(--fs-sm);color:var(--muted);line-height:1.35}
+.about-facts b{display:block;font-size:1.5rem;color:var(--ink);letter-spacing:-.03em}
+.footer-slogan{margin-top:var(--s4);font-weight:700;color:#fff}
+.footer-slogan+.footer-desc{margin-top:var(--s2)}
+@media (max-width:899.98px){.about{grid-template-columns:1fr}}

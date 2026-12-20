@@ -18,7 +18,7 @@ npx wrangler deploy
 ## Before going live
 1. **Forms.** Open `assets/js/main.js` and fill `quoteEndpoint` and `contactEndpoint` (Formspree, Google Apps Script or your own API). Until then both forms open the visitor's email app with the details filled in.
 2. **Domain.** Canonical links, Open Graph tags, `sitemap.xml` and `robots.txt` use `https://www.shreejasoft.com`. If the live domain differs, search and replace it.
-3. **Email address.** The home page and footer use `shreejasoftwaresolutions@gmail.com`. The FAQ, Privacy, Terms and the form fallback use `shreejasoft@gmail.com`. Pick one and replace the other.
+3. **Email address.** Every page and the form fallback use `shreejasoftwaresolutions@gmail.com`.
 
 ## Design system (top of `assets/css/style.css`)
 | Token | Value |
